@@ -20,6 +20,16 @@ final GalleryGroup buttonsGroup = GalleryGroup('Buttons', <GalleryEntry>[
     ]),
   ),
   GalleryEntry(
+    'SDSocialButton',
+    glass: true,
+    (BuildContext _) => const Samples(<Widget>[
+      SDSocialButton(provider: SDSocialProvider.apple, label: 'Continue with Apple', variant: SDButtonVariant.primary, onPressed: nothing),
+      SDSocialButton(provider: SDSocialProvider.google, label: 'Continue with Google', onPressed: nothing),
+      SDSocialButton(provider: SDSocialProvider.apple, label: 'Continue with Apple', onPressed: nothing),
+      SDSocialButton(provider: SDSocialProvider.google, label: 'Signing in…', onPressed: null),
+    ]),
+  ),
+  GalleryEntry(
     'SDRoundButton',
     glass: true,
     (BuildContext context) => SampleRow(<Widget>[

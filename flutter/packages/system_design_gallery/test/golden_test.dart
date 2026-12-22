@@ -95,6 +95,8 @@ void main() {
             ),
           ),
         );
+        // An SVG is read on a real thread, which the test clock does not wait for.
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
         await tester.pump(const Duration(seconds: 1));
 
         await expectLater(find.byKey(const Key('sheet')), matchesGoldenFile('goldens/${entry.name}.png'));
