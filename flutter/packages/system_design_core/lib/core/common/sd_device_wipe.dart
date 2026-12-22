@@ -6,7 +6,7 @@ import 'sd_logger.dart';
 /// best-effort: a device that lost its cache but kept its session is a worse
 /// state than one where both went. The exception is a step the rest of the
 /// wipe means nothing without.
-enum SdDeviceWipeFailure {
+enum SDDeviceWipeFailure {
   /// Log it and run the remaining steps anyway.
   carryOn,
 
@@ -19,12 +19,12 @@ enum SdDeviceWipeFailure {
 ///
 /// The name is what the log line says, so it reads as the sentence a person
 /// would write: `Sign out`, `Clear Firestore cache`.
-class SdDeviceWipeStep {
-  const SdDeviceWipeStep({
+class SDDeviceWipeStep {
+  const SDDeviceWipeStep({
     required this.name,
     required this.run,
     this.when,
-    this.onFailure = SdDeviceWipeFailure.carryOn,
+    this.onFailure = SDDeviceWipeFailure.carryOn,
   });
 
   /// What this step is, for the log.
@@ -37,14 +37,14 @@ class SdDeviceWipeStep {
   /// nothing to sign out of. Absent means always.
   final bool Function()? when;
 
-  /// What happens when [run] throws. See [SdDeviceWipeFailure].
-  final SdDeviceWipeFailure onFailure;
+  /// What happens when [run] throws. See [SDDeviceWipeFailure].
+  final SDDeviceWipeFailure onFailure;
 }
 
 /// Taking a device back to what a fresh install would have had — signed out,
 /// no preferences, no cached documents.
 ///
-/// **One wipe, several reasons to run it.** [SdFreshInstall] reaches it for
+/// **One wipe, several reasons to run it.** [SDFreshInstall] reaches it for
 /// two: the app was deleted and installed again, or the build now talks to a
 /// different environment. Those are found completely differently and then
 /// have to *do* the same list of vendor calls in the same order, each one
@@ -54,39 +54,39 @@ class SdDeviceWipeStep {
 /// **The steps are the host's and the ordering is the caller's.** This package
 /// imports no storage plugin and no Firebase SDK (`WIDGET_RULES.md`, "no
 /// vendor SDK, ever"), so signing out, clearing a cache and emptying a store
-/// all arrive as [SdDeviceWipeStep]s.
-final class SdDeviceWipe {
-  const SdDeviceWipe._();
+/// all arrive as [SDDeviceWipeStep]s.
+final class SDDeviceWipe {
+  const SDDeviceWipe._();
 
   /// Run [steps] in order, and say what happened.
   ///
   /// [reason] is why the wipe is running — it goes in the opening log line, so
   /// a device that was cleaned can be told from one that was not.
   ///
-  /// **It throws only for a [SdDeviceWipeFailure.halt] step.** Everything else
+  /// **It throws only for a [SDDeviceWipeFailure.halt] step.** Everything else
   /// is logged and stepped over, because this runs before the app's first
   /// frame where an uncaught throw is not an error screen but an app that
   /// never starts.
   static Future<void> run({
     required String logTag,
     required String reason,
-    required List<SdDeviceWipeStep> steps,
+    required List<SDDeviceWipeStep> steps,
   }) async {
-    SdLogger.action(logTag, 'Wipe device', <String, Object>{
+    SDLogger.action(logTag, 'Wipe device', <String, Object>{
       'reason': reason,
       'steps': steps.length,
     });
 
-    for (final SdDeviceWipeStep step in steps) {
+    for (final SDDeviceWipeStep step in steps) {
       await _runStep(logTag, step);
     }
   }
 
-  static Future<void> _runStep(String logTag, SdDeviceWipeStep step) async {
+  static Future<void> _runStep(String logTag, SDDeviceWipeStep step) async {
     final bool Function()? when = step.when;
 
     if (when != null && !when()) {
-      SdLogger.info(logTag, 'Wipe step skipped', <String, String>{
+      SDLogger.info(logTag, 'Wipe step skipped', <String, String>{
         'step': step.name,
       });
 
@@ -95,11 +95,11 @@ final class SdDeviceWipe {
     try {
       await step.run();
 
-      SdLogger.info(logTag, 'Wipe step done', <String, String>{
+      SDLogger.info(logTag, 'Wipe step done', <String, String>{
         'step': step.name,
       });
     } catch (error, stackTrace) {
-      SdLogger.error(
+      SDLogger.error(
         logTag,
         'Wipe step failed',
         error: error,
@@ -110,7 +110,12 @@ final class SdDeviceWipe {
         },
       );
 
-      if (step.onFailure == SdDeviceWipeFailure.halt) rethrow;
+      if (step.onFailure == SDDeviceWipeFailure.halt) rethrow;
     }
   }
 }
+
+// The name before the kit had one version, for `flutter/legacy/`: deleted with that folder.
+typedef SdDeviceWipeFailure = SDDeviceWipeFailure;
+typedef SdDeviceWipeStep = SDDeviceWipeStep;
+typedef SdDeviceWipe = SDDeviceWipe;

@@ -9,7 +9,7 @@ import 'sd_logger.dart';
 /// Every method is async because one host reads a loaded instance and another
 /// awaits the plugin on each call. A synchronous store satisfies this by
 /// returning an already-completed future; the reverse is not possible.
-abstract interface class SdInstallScopedStore {
+abstract interface class SDInstallScopedStore {
   /// Every key held right now, the stamp included.
   Future<Iterable<String>> getKeys();
 
@@ -28,7 +28,7 @@ abstract interface class SdInstallScopedStore {
 }
 
 /// The store that outlives a delete — the iOS Keychain.
-abstract interface class SdDeviceScopedStore {
+abstract interface class SDDeviceScopedStore {
   Future<Iterable<String>> getKeys();
 
   Future<void> setBool(String key, bool value);
@@ -51,8 +51,8 @@ abstract interface class SdDeviceScopedStore {
 /// this package imports none of them (`WIDGET_RULES.md`, "no vendor SDK,
 /// ever"). So the *shape and the order* live here, where a second app inherits
 /// them, and only the two calls are written per app. Same split as
-/// [SdCrashReporter]: the contract ships, the vendor does not.
-abstract interface class SdFreshInstallHost {
+/// [SDCrashReporter]: the contract ships, the vendor does not.
+abstract interface class SDFreshInstallHost {
   /// Whether the backend SDKs are up at all.
   ///
   /// False skips [signOut] and [clearCache] rather than guarding them at the
@@ -68,8 +68,8 @@ abstract interface class SdFreshInstallHost {
   Future<void> clearCache();
 }
 
-/// What [SdFreshInstall.run] found, and therefore what it did.
-enum SdFreshInstallOutcome {
+/// What [SDFreshInstall.run] found, and therefore what it did.
+enum SDFreshInstallOutcome {
   /// The stamp matches this build. Nothing to do, and the common case.
   normalLaunch,
 
@@ -117,7 +117,7 @@ enum SdFreshInstallOutcome {
 /// the next install and the user was still signed in; the install-scoped store
 /// is the opposite, which is exactly why the stamp lives there and nowhere
 /// else. A host with nothing that survives a delete passes no
-/// [SdDeviceScopedStore] and the reinstall row simply cannot fire.
+/// [SDDeviceScopedStore] and the reinstall row simply cannot fire.
 ///
 /// **It runs before `runApp`, and the host awaits it.** There is no widget:
 /// the wipe signs the seller out and clears a database cache, and Firestore's
@@ -126,9 +126,9 @@ enum SdFreshInstallOutcome {
 ///
 /// **It never throws.** Before the first frame an uncaught throw is not an
 /// error screen but an app that does not start, so every branch is guarded and
-/// logged — see [SdDeviceWipe].
-final class SdFreshInstall {
-  const SdFreshInstall._();
+/// logged — see [SDDeviceWipe].
+final class SDFreshInstall {
+  const SDFreshInstall._();
 
   /// The key the stamp is written under, unless the host names another.
   static const String defaultStampKey = 'sd_fresh_install_stamp';
@@ -143,16 +143,16 @@ final class SdFreshInstall {
   /// in, so writing first would leave the device claiming an environment whose
   /// data has just been deleted — and a wipe that halted is repeated on the
   /// next launch rather than skipped.
-  static Future<SdFreshInstallOutcome> run({
+  static Future<SDFreshInstallOutcome> run({
     required String logTag,
     required String buildStamp,
-    required SdInstallScopedStore installScoped,
-    required SdFreshInstallHost host,
-    SdDeviceScopedStore? deviceScoped,
+    required SDInstallScopedStore installScoped,
+    required SDFreshInstallHost host,
+    SDDeviceScopedStore? deviceScoped,
     String stampKey = defaultStampKey,
   }) async {
     try {
-      final SdFreshInstallOutcome outcome = await _decide(
+      final SDFreshInstallOutcome outcome = await _decide(
         logTag,
         buildStamp,
         installScoped,
@@ -160,7 +160,7 @@ final class SdFreshInstall {
         stampKey,
       );
 
-      SdLogger.action(logTag, 'Device checked', <String, String>{
+      SDLogger.action(logTag, 'Device checked', <String, String>{
         'outcome': outcome.name,
         'build': buildStamp,
       });
@@ -180,7 +180,7 @@ final class SdFreshInstall {
       // The app still starts: a device that could not be checked is the one
       // the user is holding, and a white screen tells them nothing. The stamp
       // is not written, so the next launch tries the whole thing again.
-      SdLogger.error(
+      SDLogger.error(
         logTag,
         'Fresh install check failed — starting on whatever is on the device',
         error: error,
@@ -188,66 +188,66 @@ final class SdFreshInstall {
         data: <String, String>{'build': buildStamp},
       );
 
-      return SdFreshInstallOutcome.normalLaunch;
+      return SDFreshInstallOutcome.normalLaunch;
     }
   }
 
   /// Read the stamp and the two stores, and name what this launch is.
-  static Future<SdFreshInstallOutcome> _decide(
+  static Future<SDFreshInstallOutcome> _decide(
     String logTag,
     String buildStamp,
-    SdInstallScopedStore installScoped,
-    SdDeviceScopedStore? deviceScoped,
+    SDInstallScopedStore installScoped,
+    SDDeviceScopedStore? deviceScoped,
     String stampKey,
   ) async {
     final String? stamp = await installScoped.getString(stampKey);
 
-    if (stamp == buildStamp) return SdFreshInstallOutcome.normalLaunch;
+    if (stamp == buildStamp) return SDFreshInstallOutcome.normalLaunch;
 
     if (stamp != null) {
-      SdLogger.warning(logTag, 'Environment changed', <String, String>{
+      SDLogger.warning(logTag, 'Environment changed', <String, String>{
         'previous': stamp,
         'current': buildStamp,
       });
 
-      return SdFreshInstallOutcome.environmentChanged;
+      return SDFreshInstallOutcome.environmentChanged;
     }
     // Keys other than the stamp mean an install that predates it — an update,
     // not a reinstall. Checked before the Keychain, because an update leaves
     // both stores full and only this one tells them apart.
     if (await _hasOtherKeys(installScoped, stampKey)) {
-      return SdFreshInstallOutcome.update;
+      return SDFreshInstallOutcome.update;
     }
     if (deviceScoped != null && (await deviceScoped.getKeys()).isNotEmpty) {
-      return SdFreshInstallOutcome.reinstall;
+      return SDFreshInstallOutcome.reinstall;
     }
 
-    return SdFreshInstallOutcome.firstInstall;
+    return SDFreshInstallOutcome.firstInstall;
   }
 
   /// Wipe, adopt or do nothing, then stamp the device.
   static Future<void> _act(
     String logTag,
-    SdFreshInstallOutcome outcome,
+    SDFreshInstallOutcome outcome,
     String buildStamp,
-    SdInstallScopedStore installScoped,
-    SdDeviceScopedStore? deviceScoped,
-    SdFreshInstallHost host,
+    SDInstallScopedStore installScoped,
+    SDDeviceScopedStore? deviceScoped,
+    SDFreshInstallHost host,
     String stampKey,
   ) async {
     switch (outcome) {
-      case SdFreshInstallOutcome.normalLaunch:
+      case SDFreshInstallOutcome.normalLaunch:
         return;
-      case SdFreshInstallOutcome.reinstall:
-      case SdFreshInstallOutcome.environmentChanged:
-        await SdDeviceWipe.run(
+      case SDFreshInstallOutcome.reinstall:
+      case SDFreshInstallOutcome.environmentChanged:
+        await SDDeviceWipe.run(
           logTag: logTag,
           reason: outcome.name,
           steps: _steps(host, installScoped, deviceScoped),
         );
-      case SdFreshInstallOutcome.update:
+      case SDFreshInstallOutcome.update:
         await _adopt(logTag, installScoped, deviceScoped, stampKey);
-      case SdFreshInstallOutcome.firstInstall:
+      case SDFreshInstallOutcome.firstInstall:
         break;
     }
 
@@ -263,28 +263,28 @@ final class SdFreshInstall {
   /// The device-scoped clear halts the wipe if it fails: on a reinstall it is
   /// the only thing there is to remove, so leaving the stamp unwritten and
   /// trying again next launch beats recording a wipe that did not happen.
-  static List<SdDeviceWipeStep> _steps(
-    SdFreshInstallHost host,
-    SdInstallScopedStore installScoped,
-    SdDeviceScopedStore? deviceScoped,
-  ) => <SdDeviceWipeStep>[
-    SdDeviceWipeStep(
+  static List<SDDeviceWipeStep> _steps(
+    SDFreshInstallHost host,
+    SDInstallScopedStore installScoped,
+    SDDeviceScopedStore? deviceScoped,
+  ) => <SDDeviceWipeStep>[
+    SDDeviceWipeStep(
       name: 'Sign out',
       when: () => host.isBackendReady,
       run: host.signOut,
     ),
-    SdDeviceWipeStep(
+    SDDeviceWipeStep(
       name: 'Clear the backend cache',
       when: () => host.isBackendReady,
       run: host.clearCache,
     ),
     if (deviceScoped != null)
-      SdDeviceWipeStep(
+      SDDeviceWipeStep(
         name: 'Clear the device-scoped store',
         run: deviceScoped.deleteAll,
-        onFailure: SdDeviceWipeFailure.halt,
+        onFailure: SDDeviceWipeFailure.halt,
       ),
-    SdDeviceWipeStep(
+    SDDeviceWipeStep(
       name: 'Clear the install-scoped store',
       run: installScoped.clear,
     ),
@@ -300,8 +300,8 @@ final class SdFreshInstall {
   /// Idempotent, because a crash before the stamp is written repeats it.
   static Future<void> _adopt(
     String logTag,
-    SdInstallScopedStore installScoped,
-    SdDeviceScopedStore? deviceScoped,
+    SDInstallScopedStore installScoped,
+    SDDeviceScopedStore? deviceScoped,
     String stampKey,
   ) async {
     if (deviceScoped == null) return;
@@ -311,7 +311,7 @@ final class SdFreshInstall {
     // The key NAMES are logged, not their values: which keys survived is the
     // whole diagnosis when an update is misread, and a name says nothing
     // about the user.
-    SdLogger.info(logTag, 'Adopting legacy settings', <String, Object>{
+    SDLogger.info(logTag, 'Adopting legacy settings', <String, Object>{
       'keys': legacy,
     });
 
@@ -327,8 +327,8 @@ final class SdFreshInstall {
 
   static Future<void> _carry(
     String logTag,
-    SdInstallScopedStore installScoped,
-    SdDeviceScopedStore deviceScoped,
+    SDInstallScopedStore installScoped,
+    SDDeviceScopedStore deviceScoped,
     String key,
   ) async {
     final Object? value = await installScoped.get(key);
@@ -345,21 +345,28 @@ final class SdFreshInstall {
       default:
         // Nothing an app of ours writes is a string list, so anything else is
         // not ours to carry.
-        SdLogger.warning(logTag, 'Legacy key not carried', <String, String>{
+        SDLogger.warning(logTag, 'Legacy key not carried', <String, String>{
           'key': key,
         });
     }
   }
 
   static Future<bool> _hasOtherKeys(
-    SdInstallScopedStore installScoped,
+    SDInstallScopedStore installScoped,
     String stampKey,
   ) async => (await _otherKeys(installScoped, stampKey)).isNotEmpty;
 
   static Future<List<String>> _otherKeys(
-    SdInstallScopedStore installScoped,
+    SDInstallScopedStore installScoped,
     String stampKey,
   ) async => (await installScoped.getKeys())
       .where((String key) => key != stampKey)
       .toList(growable: false);
 }
+
+// The name before the kit had one version, for `flutter/legacy/`: deleted with that folder.
+typedef SdInstallScopedStore = SDInstallScopedStore;
+typedef SdDeviceScopedStore = SDDeviceScopedStore;
+typedef SdFreshInstallHost = SDFreshInstallHost;
+typedef SdFreshInstallOutcome = SDFreshInstallOutcome;
+typedef SdFreshInstall = SDFreshInstall;

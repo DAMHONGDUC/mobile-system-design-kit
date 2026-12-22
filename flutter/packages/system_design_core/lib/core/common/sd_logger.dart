@@ -7,11 +7,11 @@ import 'sd_crash_reporter.dart';
 /// Two destinations, and this class is the fork:
 ///
 /// ```text
-/// SdLogger.error(...)
+/// SDLogger.error(...)
 ///        │
 ///   ┌────┴────┐
 ///   ▼         ▼
-/// debug    SdCrashReporter
+/// debug    SDCrashReporter
 /// console  (non-fatal; fatal from [fatal])
 /// ```
 ///
@@ -19,7 +19,7 @@ import 'sd_crash_reporter.dart';
 /// on [enabled], which is true only when asserts run — so nothing is printed
 /// in profile or release, and nothing a developer typed into a log message
 /// can leak from a shipped binary. [error] additionally hands the failure to
-/// [SdCrashReporter], which is a no-op until the app attaches a real one.
+/// [SDCrashReporter], which is a no-op until the app attaches a real one.
 ///
 /// **[action], [info] and [warning] also leave a breadcrumb** with the
 /// reporter, in every build: the tag and the message, never the data. A crash
@@ -37,7 +37,7 @@ import 'sd_crash_reporter.dart';
 /// - [info]    — notable state or flow ('workspace switched')
 /// - [warning] — recoverable oddities ('sync retried')
 /// - [error]   — a caught failure, with its error object and stack trace
-/// - [fatal]   — a failure nothing caught; `SdBootstrap`'s hooks only
+/// - [fatal]   — a failure nothing caught; `SDBootstrap`'s hooks only
 /// - [debug]   — fine detail while chasing something down
 ///
 /// **Every call names its flow first, and the tag is required.** A console
@@ -53,7 +53,7 @@ import 'sd_crash_reporter.dart';
 /// Filtering the console on `Login - ` then shows that flow and nothing else.
 /// Pass a constant, never a literal typed at the call site — 'Login' and
 /// 'login' are two flows to a text filter and one flow to a reader.
-final class SdLogger {
+final class SDLogger {
   /// True only in debug builds (asserts run) — the on/off switch for console
   /// output. Mutable so tests can silence it.
   static bool enabled = _assertsEnabled();
@@ -90,7 +90,7 @@ final class SdLogger {
   }
 
   /// A caught failure. Prints in debug, and reports a non-fatal through
-  /// [SdCrashReporter] in every build.
+  /// [SDCrashReporter] in every build.
   ///
   /// [tag] is the flow this failure happened in, and it is carried into the
   /// crash report too — a report titled 'Login - token exchange failed' is
@@ -118,7 +118,7 @@ final class SdLogger {
       _logger.e(composed, error: error, stackTrace: stackTrace);
     }
 
-    SdCrashReporter.instance.recordError(
+    SDCrashReporter.instance.recordError(
       composed,
       error: error,
       stackTrace: stackTrace,
@@ -126,9 +126,9 @@ final class SdLogger {
   }
 
   /// A failure nothing caught. Prints in debug, and reports a **fatal**
-  /// through [SdCrashReporter] in every build.
+  /// through [SDCrashReporter] in every build.
   ///
-  /// Only `SdBootstrap`'s three error hooks call this. A caught failure is
+  /// Only `SDBootstrap`'s three error hooks call this. A caught failure is
   /// [error], whatever it is: fatal is what moves the crash-free rate, and a
   /// failure the app handled is not a crash.
   static void fatal(
@@ -144,7 +144,7 @@ final class SdLogger {
       _logger.f(composed, error: error, stackTrace: stackTrace);
     }
 
-    SdCrashReporter.instance.recordFatal(
+    SDCrashReporter.instance.recordFatal(
       composed,
       error: error,
       stackTrace: stackTrace,
@@ -154,7 +154,7 @@ final class SdLogger {
   /// The trail a crash report carries: the flow and the message, never the
   /// data — a release build prints nothing, and must not send it either.
   static void _breadcrumb(String tag, String message) =>
-      SdCrashReporter.instance.log('$tag - $message');
+      SDCrashReporter.instance.log('$tag - $message');
 
   static String _compose(String tag, String message, Object? data) =>
       data == null ? '$tag - $message' : '$tag - $message — $data';
@@ -169,3 +169,6 @@ final class SdLogger {
     return enabled;
   }
 }
+
+// The name before the kit had one version, for `flutter/legacy/`: deleted with that folder.
+typedef SdLogger = SDLogger;

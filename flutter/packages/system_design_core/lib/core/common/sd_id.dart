@@ -14,7 +14,7 @@ import 'package:uuid/uuid.dart';
 /// unique if it was made by [unique]: an id derived from the data — a day, a
 /// slug — is the same for everyone, so the first user to write it owns the
 /// document and every other user's write is refused for good.
-abstract final class SdId {
+abstract final class SDId {
   static const Uuid _uuid = Uuid();
 
   /// A new random id (UUID v4).
@@ -26,3 +26,6 @@ abstract final class SdId {
     return '${ownerId}_$id';
   }
 }
+
+// The name before the kit had one version, for `flutter/legacy/`: deleted with that folder.
+typedef SdId = SDId;
