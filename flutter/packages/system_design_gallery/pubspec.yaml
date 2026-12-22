@@ -15,6 +15,8 @@ dependencies:
     path: ../system_design
   system_design_charts:
     path: ../system_design_charts
+  system_design_media:
+    path: ../system_design_media
 
 dev_dependencies:
   flutter_lints: ^6.0.0
