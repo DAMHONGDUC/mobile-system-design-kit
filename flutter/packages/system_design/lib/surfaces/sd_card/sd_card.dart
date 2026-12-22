@@ -4,7 +4,7 @@ import 'package:system_design_theme/system_design_theme.dart';
 /// Surface + radius, flat: no shadow ever (owner's rule: nothing hovers), a hairline edge where the card matches the page.
 /// No margin, and no padding unless asked: rows and pictures run to the edge.
 class SDCard extends StatelessWidget {
-  const SDCard({super.key, required this.child, this.color, this.onTap, this.radius, this.outline, this.padding});
+  const SDCard({super.key, required this.child, this.color, this.onTap, this.radius, this.outline, this.padding, this.semanticLabel});
 
   final Widget child;
   final Color? color;
@@ -19,12 +19,15 @@ class SDCard extends StatelessWidget {
   /// Around free content, such as a form; leave it out for rows, which pad themselves.
   final EdgeInsetsGeometry? padding;
 
+  /// What a screen reader says for a card that opens something; null reads its content.
+  final String? semanticLabel;
+
   @override
   Widget build(BuildContext context) {
     final SDTheme theme = context.sdTheme;
     final BorderRadius corners = BorderRadius.circular(radius ?? SDSpacingConstant.r24);
 
-    return DecoratedBox(
+    final Widget card = DecoratedBox(
       decoration: BoxDecoration(
         color: color ?? theme.surface,
         borderRadius: corners,
@@ -43,5 +46,7 @@ class SDCard extends StatelessWidget {
         ),
       ),
     );
+
+    return onTap == null && semanticLabel == null ? card : Semantics(button: onTap != null, label: semanticLabel, child: card);
   }
 }

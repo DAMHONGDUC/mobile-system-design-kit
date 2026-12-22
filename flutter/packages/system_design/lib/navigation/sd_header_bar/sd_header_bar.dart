@@ -4,6 +4,7 @@ import 'package:system_design_theme/system_design_theme.dart';
 import '../../buttons/sd_round_button/sd_round_button.dart';
 import '../../surfaces/sd_glyph/sd_glyph.dart';
 import '../../surfaces/sd_icon/sd_icon.dart';
+import '../sd_nav_panel/sd_nav_panel.dart';
 
 /// Top of a screen: a round back or close button on a pushed one, then the title.
 /// [large] puts a 20-size title next to the button; otherwise a small title is centred.
@@ -38,7 +39,8 @@ class SDHeaderBar extends StatelessWidget implements PreferredSizeWidget {
     final SDTheme theme = context.sdTheme;
     final Widget? button = switch (onLeading) {
       final VoidCallback leave => SDRoundButton(icon: close ? SDGlyph.close : SDGlyph.back, label: leadingLabel ?? '', onTap: leave),
-      null => null,
+      // A tab screen beside a closed tablet panel opens it from here.
+      null => (SDNavPanelScope.of(context)?.isExpanded ?? true) ? null : const SDNavPanelToggle(),
     };
     final Widget heading = _title(Text(
       title,

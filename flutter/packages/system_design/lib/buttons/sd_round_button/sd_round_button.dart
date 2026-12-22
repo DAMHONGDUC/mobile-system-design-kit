@@ -10,7 +10,8 @@ class SDRoundButton extends StatelessWidget {
 
   final IconData icon;
   final String label;
-  final VoidCallback onTap;
+  /// Null dims the button and stops the tap, such as while the page saves.
+  final VoidCallback? onTap;
 
   /// A count worn on the button's top-right corner; 0 shows none, above 9 reads "9+".
   final int badge;
@@ -24,45 +25,49 @@ class SDRoundButton extends StatelessWidget {
 
     return Semantics(
       button: true,
+      enabled: onTap != null,
       label: label,
       excludeSemantics: true,
-      child: InkResponse(
-        onTap: onTap,
-        radius: SDDimension.touchTarget / 2,
-        child: SizedBox.square(
-          dimension: SDDimension.touchTarget,
-          child: Stack(
-            clipBehavior: Clip.none,
-            alignment: Alignment.center,
-            children: <Widget>[
-              Center(
-            child: context.sdLook.glass
-                ? SDGlass(
-                    borderRadius: BorderRadius.circular(SDDimension.rowIcon / 2),
-                    shine: false,
-                    child: SizedBox.square(
-                      dimension: SDDimension.rowIcon,
+      child: Opacity(
+        opacity: onTap == null ? SDTheme.disabledOpacity : 1,
+        child: InkResponse(
+          onTap: onTap,
+          radius: SDDimension.touchTarget / 2,
+          child: SizedBox.square(
+            dimension: SDDimension.touchTarget,
+            child: Stack(
+              clipBehavior: Clip.none,
+              alignment: Alignment.center,
+              children: <Widget>[
+                Center(
+              child: context.sdLook.glass
+                  ? SDGlass(
+                      borderRadius: BorderRadius.circular(SDDimension.rowIcon / 2),
+                      shine: false,
+                      child: SizedBox.square(
+                        dimension: SDDimension.rowIcon,
+                        child: Center(child: SDIcon(icon, size: SDIconSize.small, color: iconColor)),
+                      ),
+                    )
+                  : Container(
+                      width: SDDimension.rowIcon,
+                      height: SDDimension.rowIcon,
+                      decoration: BoxDecoration(
+                        color: theme.surface,
+                        shape: BoxShape.circle,
+                        border: theme.surface == theme.background ? Border.all(color: theme.line, width: SDDimension.hairline) : null,
+                      ),
                       child: Center(child: SDIcon(icon, size: SDIconSize.small, color: iconColor)),
                     ),
-                  )
-                : Container(
-                    width: SDDimension.rowIcon,
-                    height: SDDimension.rowIcon,
-                    decoration: BoxDecoration(
-                      color: theme.surface,
-                      shape: BoxShape.circle,
-                      border: theme.surface == theme.background ? Border.all(color: theme.line, width: SDDimension.hairline) : null,
-                    ),
-                    child: Center(child: SDIcon(icon, size: SDIconSize.small, color: iconColor)),
-                  ),
-              ),
-              if (badge > 0)
-                Positioned(
-                  top: SDSpacingConstant.h2,
-                  right: SDSpacingConstant.w2,
-                  child: _CountBadge(count: badge),
                 ),
-            ],
+                if (badge > 0)
+                  Positioned(
+                    top: SDSpacingConstant.h2,
+                    right: SDSpacingConstant.w2,
+                    child: _CountBadge(count: badge),
+                  ),
+              ],
+            ),
           ),
         ),
       ),

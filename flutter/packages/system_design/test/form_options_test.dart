@@ -80,4 +80,28 @@ void main() {
 
     expect(await answer, 7);
   });
+
+  testWidgets('a card that opens something is read out as a button, by its own name', (WidgetTester tester) async {
+    await pumpHost(tester, SDCard(semanticLabel: 'To ship: 3', onTap: () {}, child: const Text('3')));
+
+    expect(tester.getSemantics(find.byType(SDCard)), isSemantics(isButton: true, label: 'To ship: 3\n3'));
+  });
+
+  testWidgets('a round button with nothing to do takes no tap', (WidgetTester tester) async {
+    await pumpHost(tester, const SDRoundButton(icon: SDGlyph.close, label: 'Close', onTap: null));
+
+    expect(tester.getSemantics(find.byType(SDRoundButton)), isSemantics(isButton: true, isEnabled: false, label: 'Close'));
+  });
+
+  testWidgets('a tab header beside a closed panel opens it, and a header with a way back does not', (WidgetTester tester) async {
+    int opened = 0;
+    Widget beside(Widget header) => SDNavPanelScope(isExpanded: false, onExpand: () => opened++, expandLabel: 'Open the menu', child: header);
+
+    await pumpHost(tester, beside(const SDHeaderBar(title: 'Home', large: true)));
+    await tester.tap(find.byType(SDRoundButton));
+    expect(opened, 1);
+
+    await pumpHost(tester, beside(SDHeaderBar(title: 'Order', leadingLabel: 'Back', onLeading: () {})));
+    expect(find.byType(SDNavPanelToggle), findsNothing);
+  });
 }
