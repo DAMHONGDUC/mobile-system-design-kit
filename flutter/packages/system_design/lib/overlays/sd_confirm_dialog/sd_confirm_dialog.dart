@@ -41,7 +41,9 @@ class SDConfirmDialog extends StatelessWidget {
 
 extension SDConfirmDialogPresenter on SDConfirmDialog {
   Future<bool> show(BuildContext context) async {
-    final bool? confirmed = await showDialog<bool>(context: context, useRootNavigator: true, builder: (BuildContext _) => this);
+    final bool? confirmed = await showDialog<bool>(context: context, useRootNavigator: true, builder: (BuildContext _) {
+      return this;
+    });
 
     return confirmed ?? false;
   }

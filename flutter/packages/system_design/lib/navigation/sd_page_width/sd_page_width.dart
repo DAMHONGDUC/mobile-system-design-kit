@@ -10,9 +10,11 @@ class SDPageWidth extends StatelessWidget {
   final double maxWidth;
 
   @override
-  Widget build(BuildContext context) => Align(
-    // Top, so a short page does not float to the middle of the screen.
-    alignment: Alignment.topCenter,
-    child: ConstrainedBox(constraints: BoxConstraints(maxWidth: maxWidth), child: child),
-  );
+  Widget build(BuildContext context) {
+    return Align(
+      // Top, so a short page does not float to the middle of the screen.
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(constraints: BoxConstraints(maxWidth: maxWidth), child: child),
+    );
+  }
 }

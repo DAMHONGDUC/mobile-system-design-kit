@@ -48,4 +48,6 @@ extension SDDialogPresenter on SDDialog {
 
 /// [dialog] is an [SDDialog], or an app's widget that builds one with its own strings.
 Future<T?> showSDDialog<T>(BuildContext context, {required Widget dialog, bool dismissible = true}) =>
-    showDialog<T>(context: context, useRootNavigator: true, barrierDismissible: dismissible, builder: (BuildContext _) => dialog);
+    showDialog<T>(context: context, useRootNavigator: true, barrierDismissible: dismissible, builder: (BuildContext _) {
+      return dialog;
+    });

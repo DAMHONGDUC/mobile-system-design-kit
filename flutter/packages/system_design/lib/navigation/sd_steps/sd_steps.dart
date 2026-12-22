@@ -8,15 +8,17 @@ class SDSteps extends StatelessWidget {
   final List<String> steps;
 
   @override
-  Widget build(BuildContext context) => Column(
-    mainAxisSize: MainAxisSize.min,
-    children: <Widget>[
-      for (final (int index, String step) in steps.indexed) ...<Widget>[
-        if (index > 0) SizedBox(height: SDSpacingConstant.h12),
-        _Step(number: index + 1, text: step),
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        for (final (int index, String step) in steps.indexed) ...<Widget>[
+          if (index > 0) SizedBox(height: SDSpacingConstant.h12),
+          _Step(number: index + 1, text: step),
+        ],
       ],
-    ],
-  );
+    );
+  }
 }
 
 class _Step extends StatelessWidget {

@@ -21,16 +21,18 @@ class SDScaffold extends StatelessWidget {
   final bool extendBody;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    backgroundColor: context.sdTheme.background,
-    appBar: header,
-    bottomNavigationBar: bottom,
-    floatingActionButton: floating,
-    extendBody: extendBody,
-    body: GestureDetector(
-      behavior: HitTestBehavior.translucent,
-      onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
-      child: body,
-    ),
-  );
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: context.sdTheme.background,
+      appBar: header,
+      bottomNavigationBar: bottom,
+      floatingActionButton: floating,
+      extendBody: extendBody,
+      body: GestureDetector(
+        behavior: HitTestBehavior.translucent,
+        onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+        child: body,
+      ),
+    );
+  }
 }
