@@ -10,6 +10,7 @@ final class SDGlyph {
   static const IconData chevron = Icons.chevron_right_rounded;
   static const IconData close = Icons.close_rounded;
   static const IconData edit = Icons.edit_outlined;
+  static const IconData expand = Icons.expand_more_rounded;
   static const IconData info = Icons.info_outline_rounded;
   static const IconData menu = Icons.menu_rounded;
   static const IconData noImage = Icons.broken_image_outlined;

@@ -2,9 +2,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:system_design_theme/system_design_theme.dart';
 
 /// Surface + radius, flat: no shadow ever (owner's rule: nothing hovers), a hairline edge where the card matches the page.
-/// No padding and no margin: the content and the parent own those.
+/// No margin, and no padding unless asked: rows and pictures run to the edge.
 class SDCard extends StatelessWidget {
-  const SDCard({super.key, required this.child, this.color, this.onTap, this.radius, this.outline});
+  const SDCard({super.key, required this.child, this.color, this.onTap, this.radius, this.outline, this.padding});
 
   final Widget child;
   final Color? color;
@@ -15,6 +15,9 @@ class SDCard extends StatelessWidget {
 
   /// A stroke in this colour around the card, marking it out, such as an amount input in its amount's colour.
   final Color? outline;
+
+  /// Around free content, such as a form; leave it out for rows, which pad themselves.
+  final EdgeInsetsGeometry? padding;
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +39,7 @@ class SDCard extends StatelessWidget {
         borderRadius: corners,
         child: Material(
           type: MaterialType.transparency,
-          child: InkWell(borderRadius: corners, onTap: onTap, child: child),
+          child: InkWell(borderRadius: corners, onTap: onTap, child: padding == null ? child : Padding(padding: padding!, child: child)),
         ),
       ),
     );

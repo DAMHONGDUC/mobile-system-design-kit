@@ -3,7 +3,7 @@ import 'package:system_design_theme/system_design_theme.dart';
 
 /// Sentence-case header above a group ("Security").
 class SDSectionHeader extends StatelessWidget {
-  const SDSectionHeader(this.text, {super.key, this.info, this.action});
+  const SDSectionHeader(this.text, {super.key, this.info, this.action, this.caption});
 
   final String text;
 
@@ -12,6 +12,9 @@ class SDSectionHeader extends StatelessWidget {
 
   /// A control for the whole group, such as Edit, at the header's far end.
   final Widget? action;
+
+  /// One quiet line under it, such as a total for the group.
+  final String? caption;
 
   @override
   Widget build(BuildContext context) {
@@ -28,17 +31,26 @@ class SDSectionHeader extends StatelessWidget {
       null => label,
     };
 
+    final Widget heading = switch (caption) {
+      final String text => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[title, Text(text, style: SDTextStyle.caption(context.sdTheme))],
+      ),
+      null => title,
+    };
+
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: SDSpacingConstant.w4),
       child: switch (action) {
         final Widget control => Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: <Widget>[
-            Flexible(child: title),
+            Flexible(child: heading),
             control,
           ],
         ),
-        null => title,
+        null => heading,
       },
     );
   }
