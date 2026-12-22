@@ -42,7 +42,9 @@ class SDProgressRow extends StatelessWidget {
                 tween: Tween<double>(end: fraction.clamp(0, 1).toDouble()),
                 duration: SDMotion.of(context, SDMotion.base),
                 curve: SDMotion.enter,
-                builder: (BuildContext _, double shown, Widget? fill) => FractionallySizedBox(alignment: AlignmentDirectional.centerStart, widthFactor: shown, child: fill),
+                builder: (BuildContext _, double shown, Widget? fill) {
+                  return FractionallySizedBox(alignment: AlignmentDirectional.centerStart, widthFactor: shown, child: fill);
+                },
                 child: DecoratedBox(decoration: BoxDecoration(color: tone ?? theme.primary, borderRadius: round)),
               ),
             ),

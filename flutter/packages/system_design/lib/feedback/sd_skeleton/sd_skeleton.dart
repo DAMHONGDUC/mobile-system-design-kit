@@ -51,14 +51,16 @@ class _SDSkeletonState extends State<SDSkeleton> with SingleTickerProviderStateM
       child: AnimatedBuilder(
         animation: _sweep,
         child: SizedBox(height: widget.height, width: widget.width ?? double.infinity),
-        builder: (BuildContext _, Widget? box) => DecoratedBox(
-          decoration: BoxDecoration(
-            color: theme.chip,
-            borderRadius: BorderRadius.circular(widget.radius ?? SDSpacingConstant.r8),
-            gradient: still ? null : LinearGradient(colors: <Color>[theme.chip, band, theme.chip], transform: _SweepAcross(_sweep.value)),
-          ),
-          child: box,
-        ),
+        builder: (BuildContext _, Widget? box) {
+          return DecoratedBox(
+            decoration: BoxDecoration(
+              color: theme.chip,
+              borderRadius: BorderRadius.circular(widget.radius ?? SDSpacingConstant.r8),
+              gradient: still ? null : LinearGradient(colors: <Color>[theme.chip, band, theme.chip], transform: _SweepAcross(_sweep.value)),
+            ),
+            child: box,
+          );
+        },
       ),
     );
   }

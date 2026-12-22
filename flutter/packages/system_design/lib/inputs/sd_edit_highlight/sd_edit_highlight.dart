@@ -24,19 +24,21 @@ class SDEditHighlight extends StatelessWidget {
 
     return ListenableBuilder(
       listenable: focusNode,
-      builder: (BuildContext context, Widget? field) => GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: _edit,
-        child: AnimatedContainer(
-          duration: SDMotion.of(context, SDMotion.fast),
-          // A neutral shade one step off the card's surface marks a text field; an amount deepens in its own colour.
-          color: switch (tone) {
-            final Color amount => amount.withValues(alpha: focusNode.hasFocus ? SDTheme.toneFocusOpacity : 0),
-            null => focusNode.hasFocus ? theme.chip : theme.chip.withValues(alpha: 0),
-          },
-          child: field,
-        ),
-      ),
+      builder: (BuildContext context, Widget? field) {
+        return GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: _edit,
+          child: AnimatedContainer(
+            duration: SDMotion.of(context, SDMotion.fast),
+            // A neutral shade one step off the card's surface marks a text field; an amount deepens in its own colour.
+            color: switch (tone) {
+              final Color amount => amount.withValues(alpha: focusNode.hasFocus ? SDTheme.toneFocusOpacity : 0),
+              null => focusNode.hasFocus ? theme.chip : theme.chip.withValues(alpha: 0),
+            },
+            child: field,
+          ),
+        );
+      },
       child: child,
     );
   }

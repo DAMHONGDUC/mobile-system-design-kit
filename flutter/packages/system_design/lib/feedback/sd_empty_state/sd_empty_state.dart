@@ -75,5 +75,7 @@ class SDEmptyFill extends StatelessWidget {
   final double clearance;
 
   @override
-  Widget build(BuildContext context) => SliverFillRemaining(hasScrollBody: false, child: Padding(padding: EdgeInsets.only(bottom: clearance), child: Center(child: empty)));
+  Widget build(BuildContext context) {
+    return SliverFillRemaining(hasScrollBody: false, child: Padding(padding: EdgeInsets.only(bottom: clearance), child: Center(child: empty)));
+  }
 }
