@@ -16,12 +16,21 @@ class _GlassTabItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final SDTheme theme = context.sdTheme;
     final Color color = selected ? theme.primary : theme.ink;
-    final Widget icon = SDIcon(selected ? tab.selectedIcon ?? tab.icon : tab.icon, color: color);
+    final Widget glyph = SDIcon(selected ? tab.selectedIcon ?? tab.icon : tab.icon, color: color);
+    final Widget icon = tab.badge == 0
+        ? glyph
+        : Stack(
+            clipBehavior: Clip.none,
+            children: <Widget>[
+              glyph,
+              PositionedDirectional(top: -SDSpacingConstant.h6, start: SDSpacingConstant.w12, child: SDCountBadge(count: tab.badge)),
+            ],
+          );
 
     return Semantics(
       button: true,
       selected: selected,
-      label: tab.label,
+      label: tab.badge == 0 ? tab.label : '${tab.label}, ${tab.badge}',
       excludeSemantics: true,
       onTap: onTap,
       child: GestureDetector(

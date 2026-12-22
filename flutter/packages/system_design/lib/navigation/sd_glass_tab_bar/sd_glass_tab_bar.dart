@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:system_design_theme/system_design_theme.dart';
 
+import '../../feedback/sd_count_badge/sd_count_badge.dart';
 import '../../surfaces/sd_glass/sd_glass.dart';
 import '../../surfaces/sd_icon/sd_icon.dart';
 
@@ -9,13 +10,16 @@ part 'sd_glass_tab_bar_state.dart';
 
 /// One tab of [SDGlassTabBar].
 final class SDGlassTab {
-  const SDGlassTab({required this.icon, required this.label, this.selectedIcon});
+  const SDGlassTab({required this.icon, required this.label, this.selectedIcon, this.badge = 0});
 
   final IconData icon;
 
   /// Drawn while the tab is selected, such as the filled glyph; null keeps [icon].
   final IconData? selectedIcon;
   final String label;
+
+  /// A count on the icon, such as unread messages; 0 shows none. Screen readers hear it after [label].
+  final int badge;
 }
 
 /// The iOS 26 tab bar: a glass capsule with a lens over the selected tab; dragging carries the lens, lifting opens that tab.

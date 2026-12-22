@@ -38,6 +38,20 @@ void main() {
     }
   });
 
+  testWidgets('a count on a tab is drawn, capped and read out', (WidgetTester tester) async {
+    await pumpHost(
+      tester,
+      SDGlassTabBar(
+        tabs: <SDGlassTab>[_tabs[0], const SDGlassTab(icon: Icons.chat_bubble_outline_rounded, label: 'Chat', badge: 12)],
+        selected: 0,
+        onSelect: (int _) {},
+      ),
+    );
+
+    expect(find.text('9+'), findsOneWidget);
+    expect(find.bySemanticsLabel('Chat, 12'), findsOneWidget);
+  });
+
   testWidgets('labels stay off unless asked for', (WidgetTester tester) async {
     await pumpHost(tester, SDGlassTabBar(tabs: _tabs, selected: 0, onSelect: (int _) {}));
 
