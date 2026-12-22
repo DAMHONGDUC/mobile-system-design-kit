@@ -21,6 +21,7 @@ final class SdSpacingConstant {
   static double get w28 => 28.w;
   static double get w30 => 30.w;
   static double get w32 => 32.w;
+  static double get w36 => 36.w;
   static double get w40 => 40.w;
   static double get w44 => 44.w;
   static double get w46 => 46.w;
@@ -61,6 +62,8 @@ final class SdSpacingConstant {
   static double get h42 => 42.h;
   static double get h44 => 44.h;
   static double get h48 => 48.h;
+  static double get h50 => 50.h;
+  static double get h52 => 52.h;
   static double get h64 => 64.h;
   static double get h56 => 56.h;
   static double get h62 => 62.h;
@@ -85,10 +88,12 @@ final class SdSpacingConstant {
   static double get r28 => 28.r;
   static double get r32 => 32.r;
   static double get r36 => 36.r;
+  static double get r40 => 40.r;
   static double get r44 => 44.r;
   static double get r48 => 48.r;
   static double get r64 => 64.r;
   static double get r88 => 88.r;
+  static double get r100 => 100.r;
   static double get r999 => 999.r;
 
   /// Head-location diagram diameter (log flow step 2).
@@ -100,9 +105,12 @@ final class SdSpacingConstant {
   static double get sp11 => 11.sp;
   static double get sp12 => 12.sp;
   static double get sp14 => 14.sp;
+  static double get sp15 => 15.sp;
   static double get sp16 => 16.sp;
+  static double get sp20 => 20.sp;
   static double get sp22 => 22.sp;
   static double get sp24 => 24.sp;
   static double get sp28 => 28.sp;
   static double get sp36 => 36.sp;
+  static double get sp44 => 44.sp;
 }
