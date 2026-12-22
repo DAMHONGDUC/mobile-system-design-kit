@@ -66,7 +66,10 @@ final GalleryGroup overlaysGroup = GalleryGroup('Overlays', <GalleryEntry>[
     'SDNotice',
     glass: true,
     (BuildContext _) {
-      return SampleRow(<Widget>[for (final SDNoticeKind kind in SDNoticeKind.values) SDNotice(message: 'A ${kind.name} notice', kind: kind)]);
+      return SampleRow(<Widget>[
+        for (final SDNoticeKind kind in SDNoticeKind.values) SDNotice(message: 'A ${kind.name} notice', kind: kind),
+        const SDNotice(message: 'Item removed', actionLabel: 'Undo', onAction: nothing),
+      ]);
     },
   ),
 ]);

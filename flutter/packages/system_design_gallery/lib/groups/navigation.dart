@@ -35,7 +35,7 @@ final GalleryGroup navigationGroup = GalleryGroup('Navigation', <GalleryEntry>[
             },
         ),
         Demo<int>(1, (int value, ValueChanged<int> set) {
-          return SDGlassTabBar(tabs: _tabs.sublist(0, 3), selected: value, onSelect: set, showLabels: true);
+          return SDGlassTabBar(tabs: <SDGlassTab>[..._tabs.sublist(0, 2), const SDGlassTab(icon: Icons.chat_bubble_outline_rounded, label: 'Chat', badge: 3)], selected: value, onSelect: set, showLabels: true);
         }),
       ]);
     },

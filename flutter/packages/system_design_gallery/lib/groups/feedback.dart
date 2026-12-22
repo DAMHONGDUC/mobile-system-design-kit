@@ -37,6 +37,12 @@ final GalleryGroup feedbackGroup = GalleryGroup('Feedback', <GalleryEntry>[
     },
   ),
   GalleryEntry(
+    'SDCountBadge',
+    (BuildContext _) {
+      return const SampleRow(<Widget>[SDCountBadge(count: 1), SDCountBadge(count: 12)]);
+    },
+  ),
+  GalleryEntry(
     'SDBanner',
     (BuildContext _) {
       return const Samples(<Widget>[
