@@ -5,7 +5,7 @@ import '../../surfaces/sd_icon/sd_icon.dart';
 
 /// A short highlighted tag beside a value (suggested, default), in the accent tint.
 class SDTagPill extends StatelessWidget {
-  const SDTagPill({super.key, required this.label, this.icon, this.onMedia = false});
+  const SDTagPill({super.key, required this.label, this.icon, this.onMedia = false, this.color});
 
   final String label;
 
@@ -15,15 +15,20 @@ class SDTagPill extends StatelessWidget {
   /// Laid over a photo: ink on a dense surface, readable on any picture.
   final bool onMedia;
 
+  /// The value's own colour, such as a category's, over a wash of it; null is the accent.
+  final Color? color;
+
   @override
   Widget build(BuildContext context) {
     final SDTheme theme = context.sdTheme;
-    final Color color = onMedia ? theme.ink : theme.primary;
-    final Widget text = Text(label, maxLines: 1, style: SDTextStyle.captionStrong(theme).copyWith(color: color));
+    final Color foreground = color ?? (onMedia ? theme.ink : theme.primary);
+    final Color wash = color?.withValues(alpha: SDTheme.washOpacity) ?? theme.accentSoft;
+    final Widget text = Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: SDTextStyle.captionStrong(theme).copyWith(color: foreground));
 
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: onMedia ? theme.surface.withValues(alpha: SDTheme.onMediaOpacity) : theme.accentSoft, borderRadius: BorderRadius.circular(SDSpacingConstant.r999),
+        color: onMedia ? theme.surface.withValues(alpha: SDTheme.onMediaOpacity) : wash,
+        borderRadius: BorderRadius.circular(SDSpacingConstant.r999),
         // A white label on a white picture needs an edge.
         border: onMedia ? Border.all(color: theme.line, width: SDDimension.hairline) : null,
       ),
@@ -32,7 +37,7 @@ class SDTagPill extends StatelessWidget {
         child: switch (icon) {
           final IconData glyph => Row(
             mainAxisSize: MainAxisSize.min,
-            children: <Widget>[SDIcon(glyph, size: SDIconSize.small, color: color), SizedBox(width: SDSpacingConstant.w4), Flexible(child: text)],
+            children: <Widget>[SDIcon(glyph, size: SDIconSize.small, color: foreground), SizedBox(width: SDSpacingConstant.w4), Flexible(child: text)],
           ),
           null => text,
         },

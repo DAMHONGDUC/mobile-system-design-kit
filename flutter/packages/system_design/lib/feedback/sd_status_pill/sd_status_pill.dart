@@ -12,6 +12,12 @@ enum SDStatusKind {
   /// Needs the user now: overdue, failed.
   danger,
 
+  /// Needs a look soon: low stock, ends today.
+  warning,
+
+  /// Under way, nothing to do: shipped, syncing.
+  info,
+
   /// Not done yet, nothing wrong: unpaid before its due date.
   neutral,
 }
@@ -29,6 +35,8 @@ class SDStatusPill extends StatelessWidget {
     final (Color colour, Color fill, IconData icon) = switch (kind) {
       SDStatusKind.success => (theme.success, theme.successSoft, SDGlyph.check),
       SDStatusKind.danger => (theme.danger, theme.danger.withValues(alpha: SDTheme.washOpacity), SDGlyph.warning),
+      SDStatusKind.warning => (theme.warning, theme.warning.withValues(alpha: SDTheme.washOpacity), SDGlyph.warning),
+      SDStatusKind.info => (theme.primary, theme.accentSoft, SDGlyph.info),
       SDStatusKind.neutral => (theme.muted, theme.chip, SDGlyph.pending),
     };
 
