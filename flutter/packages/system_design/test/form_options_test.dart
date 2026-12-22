@@ -72,7 +72,9 @@ void main() {
     }));
     final Future<int?> answer = SDDialog(
       title: 'Which?',
-      actions: <Widget>[Builder(builder: (BuildContext context) => SDButton(label: 'Seven', onPressed: () => Navigator.of(context).pop(7)))],
+      actions: <Widget>[Builder(builder: (BuildContext context) {
+        return SDButton(label: 'Seven', onPressed: () => Navigator.of(context).pop(7));
+      })],
     ).show<int>(host);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Seven'));
@@ -95,7 +97,9 @@ void main() {
 
   testWidgets('a tab header beside a closed panel opens it, and a header with a way back does not', (WidgetTester tester) async {
     int opened = 0;
-    Widget beside(Widget header) => SDNavPanelScope(isExpanded: false, onExpand: () => opened++, expandLabel: 'Open the menu', child: header);
+    Widget beside(Widget header) {
+      return SDNavPanelScope(isExpanded: false, onExpand: () => opened++, expandLabel: 'Open the menu', child: header);
+    }
 
     await pumpHost(tester, beside(const SDHeaderBar(title: 'Home', large: true)));
     await tester.tap(find.byType(SDRoundButton));

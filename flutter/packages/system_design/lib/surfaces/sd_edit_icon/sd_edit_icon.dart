@@ -12,7 +12,9 @@ class SDEditIcon extends StatelessWidget {
   final bool active;
 
   @override
-  Widget build(BuildContext context) => ExcludeSemantics(
-        child: SDIcon(SDGlyph.edit, size: SDIconSize.small, color: active ? context.sdTheme.primary : context.sdTheme.muted),
-      );
+  Widget build(BuildContext context) {
+        return ExcludeSemantics(
+          child: SDIcon(SDGlyph.edit, size: SDIconSize.small, color: active ? context.sdTheme.primary : context.sdTheme.muted),
+        );
+      }
 }

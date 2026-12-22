@@ -50,16 +50,18 @@ void main() {
     await pumpHost(
       tester,
       StatefulBuilder(
-        builder: (BuildContext _, StateSetter set) => SDNavPanel(
-          tabs: _tabs,
-          selected: 0,
-          onSelect: (int _) {},
-          expanded: open,
-          onExpanded: (bool next) => set(() => open = next),
-          expandLabel: 'Open the menu',
-          collapseLabel: 'Close the menu',
-          body: const Align(alignment: Alignment.topLeft, child: SDNavPanelToggle()),
-        ),
+        builder: (BuildContext _, StateSetter set) {
+          return SDNavPanel(
+            tabs: _tabs,
+            selected: 0,
+            onSelect: (int _) {},
+            expanded: open,
+            onExpanded: (bool next) => set(() => open = next),
+            expandLabel: 'Open the menu',
+            collapseLabel: 'Close the menu',
+            body: const Align(alignment: Alignment.topLeft, child: SDNavPanelToggle()),
+          );
+        },
       ),
     );
     expect(_button('Open the menu'), findsNothing);
@@ -98,7 +100,9 @@ void main() {
         onExpanded: (bool _) {},
         expandLabel: 'Open the menu',
         collapseLabel: 'Close the menu',
-        body: Navigator(key: const Key('body'), onGenerateRoute: (RouteSettings _) => MaterialPageRoute<void>(builder: (BuildContext _) => const SDScaffold(body: SizedBox.expand()))),
+        body: Navigator(key: const Key('body'), onGenerateRoute: (RouteSettings _) => MaterialPageRoute<void>(builder: (BuildContext _) {
+          return const SDScaffold(body: SizedBox.expand());
+        })),
       ),
     );
 

@@ -11,7 +11,9 @@ class SDIcon extends StatelessWidget {
   final String? semanticLabel;
 
   @override
-  Widget build(BuildContext context) => Icon(icon, size: size.dimension, color: color ?? context.sdTheme.ink, semanticLabel: semanticLabel);
+  Widget build(BuildContext context) {
+    return Icon(icon, size: size.dimension, color: color ?? context.sdTheme.ink, semanticLabel: semanticLabel);
+  }
 }
 
 /// Icon sizes; a widget never types a number for an icon.

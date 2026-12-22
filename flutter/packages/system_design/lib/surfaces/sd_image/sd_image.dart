@@ -32,13 +32,15 @@ class SDImage extends StatelessWidget {
         fit: fit,
         semanticLabel: semanticLabel,
         excludeFromSemantics: semanticLabel == null,
-        errorBuilder: (BuildContext _, Object _, StackTrace? _) => Container(
-          width: width,
-          height: height,
-          color: theme.chip,
-          alignment: Alignment.center,
-          child: SDIcon(SDGlyph.noImage, color: theme.faint),
-        ),
+        errorBuilder: (BuildContext _, Object _, StackTrace? _) {
+          return Container(
+            width: width,
+            height: height,
+            color: theme.chip,
+            alignment: Alignment.center,
+            child: SDIcon(SDGlyph.noImage, color: theme.faint),
+          );
+        },
       ),
     );
   }
