@@ -8,7 +8,7 @@ import 'package:system_design_core/common.dart';
 /// not, because that is what the crash-free rate counts.
 const String _logTag = 'Order';
 
-class _RecordingReporter extends SdCrashReporter {
+class _RecordingReporter extends SDCrashReporter {
   final List<String> errors = <String>[];
   final List<String> fatals = <String>[];
   final List<String> breadcrumbs = <String>[];
@@ -30,7 +30,7 @@ class _RecordingReporter extends SdCrashReporter {
 
 /// Relies on the contract's own `recordFatal`, the way an app that never
 /// overrode it would.
-class _ErrorOnlyReporter extends SdCrashReporter {
+class _ErrorOnlyReporter extends SDCrashReporter {
   final List<String> errors = <String>[];
 
   @override
@@ -42,17 +42,17 @@ class _ErrorOnlyReporter extends SdCrashReporter {
 }
 
 void main() {
-  setUp(() => SdLogger.enabled = false);
-  tearDown(SdCrashReporter.detach);
+  setUp(() => SDLogger.enabled = false);
+  tearDown(SDCrashReporter.detach);
 
   test('action, info and warning leave a breadcrumb without the data', () {
     final _RecordingReporter reporter = _RecordingReporter();
 
-    SdCrashReporter.attach(reporter);
-    SdLogger.action(_logTag, 'Ship order', <String, String>{'id': 'ord-4'});
-    SdLogger.info(_logTag, 'Order shipped', <String, String>{'id': 'ord-4'});
-    SdLogger.warning(_logTag, 'Retry', <String, int>{'attempt': 2});
-    SdLogger.debug(_logTag, 'Detail', <String, int>{'n': 1});
+    SDCrashReporter.attach(reporter);
+    SDLogger.action(_logTag, 'Ship order', <String, String>{'id': 'ord-4'});
+    SDLogger.info(_logTag, 'Order shipped', <String, String>{'id': 'ord-4'});
+    SDLogger.warning(_logTag, 'Retry', <String, int>{'attempt': 2});
+    SDLogger.debug(_logTag, 'Detail', <String, int>{'n': 1});
 
     expect(reporter.breadcrumbs, <String>[
       'Order - Ship order',
@@ -64,9 +64,9 @@ void main() {
   test('error is non-fatal and fatal is fatal', () {
     final _RecordingReporter reporter = _RecordingReporter();
 
-    SdCrashReporter.attach(reporter);
-    SdLogger.error(_logTag, 'Save failed', error: StateError('x'));
-    SdLogger.fatal(_logTag, 'Uncaught', error: StateError('y'));
+    SDCrashReporter.attach(reporter);
+    SDLogger.error(_logTag, 'Save failed', error: StateError('x'));
+    SDLogger.fatal(_logTag, 'Uncaught', error: StateError('y'));
 
     expect(reporter.errors, <String>['Order - Save failed']);
     expect(reporter.fatals, <String>['Order - Uncaught']);
@@ -75,8 +75,8 @@ void main() {
   test('a reporter with no fatal kind still sees the failure', () {
     final _ErrorOnlyReporter reporter = _ErrorOnlyReporter();
 
-    SdCrashReporter.attach(reporter);
-    SdLogger.fatal(_logTag, 'Uncaught', error: StateError('y'));
+    SDCrashReporter.attach(reporter);
+    SDLogger.fatal(_logTag, 'Uncaught', error: StateError('y'));
 
     expect(reporter.errors, <String>['Order - Uncaught']);
   });

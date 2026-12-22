@@ -15,14 +15,14 @@ void main() {
   /// `.w` and `.sp` take the width, `.h` takes the height, and `.r` — every
   /// icon, radius and square tap target — takes the smaller of the two.
   ({double w, double h, double r}) ratios(Size window) {
-    final Size design = SdScreenScale.designSize(window, phoneCanvas);
+    final Size design = SDScreenScale.designSize(window, phoneCanvas);
     final double w = window.width / design.width;
     final double h = window.height / design.height;
 
     return (w: w, h: h, r: math.min(w, h));
   }
 
-  group('SdScreenScale.designSize', () {
+  group('SDScreenScale.designSize', () {
     // The half this exists to protect: a phone must resolve exactly what it
     // resolved before the clamp was written, or every screen in the app moves.
     test('a phone gets the canvas back untouched', () {
@@ -32,7 +32,7 @@ void main() {
         const Size(440, 956),
       ]) {
         expect(
-          SdScreenScale.designSize(phone, phoneCanvas),
+          SDScreenScale.designSize(phone, phoneCanvas),
           phoneCanvas,
           reason: '$phone must not change the canvas',
         );
@@ -49,9 +49,9 @@ void main() {
       ]) {
         final ({double w, double h, double r}) scale = ratios(tablet);
 
-        expect(scale.w, closeTo(SdScreenScale.maxScale, 0.001), reason: '$tablet width');
-        expect(scale.h, closeTo(SdScreenScale.maxScale, 0.001), reason: '$tablet height');
-        expect(scale.r, closeTo(SdScreenScale.maxScale, 0.001), reason: '$tablet radius');
+        expect(scale.w, closeTo(SDScreenScale.maxScale, 0.001), reason: '$tablet width');
+        expect(scale.h, closeTo(SDScreenScale.maxScale, 0.001), reason: '$tablet height');
+        expect(scale.r, closeTo(SDScreenScale.maxScale, 0.001), reason: '$tablet radius');
       }
     });
 
@@ -71,7 +71,7 @@ void main() {
 
         expect(
           scale.w,
-          lessThanOrEqualTo(SdScreenScale.maxScale + 0.001),
+          lessThanOrEqualTo(SDScreenScale.maxScale + 0.001),
           reason: 'a $width wide window must not scale past the clamp',
         );
       }
