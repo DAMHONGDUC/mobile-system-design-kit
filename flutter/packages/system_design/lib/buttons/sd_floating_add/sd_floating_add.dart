@@ -20,15 +20,17 @@ class SDFloatingAdd extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => Stack(
-    children: <Widget>[
-      Positioned.fill(child: child),
-      if (onAdd case final VoidCallback add)
-        Positioned(
-          right: SDDimension.gutter,
-          bottom: SDFloatingButton.bottom(context, overBar: overBar),
-          child: SDFloatingButton(icon: SDGlyph.add, label: label, onTap: add),
-        ),
-    ],
-  );
+  Widget build(BuildContext context) {
+    return Stack(
+      children: <Widget>[
+        Positioned.fill(child: child),
+        if (onAdd case final VoidCallback add)
+          Positioned(
+            right: SDDimension.gutter,
+            bottom: SDFloatingButton.bottom(context, overBar: overBar),
+            child: SDFloatingButton(icon: SDGlyph.add, label: label, onTap: add),
+          ),
+      ],
+    );
+  }
 }

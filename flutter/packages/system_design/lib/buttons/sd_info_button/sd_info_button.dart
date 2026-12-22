@@ -21,10 +21,12 @@ class SDInfoButton extends StatelessWidget {
   final String closeLabel;
 
   @override
-  Widget build(BuildContext context) => IconButton(
-    tooltip: tooltip,
-    visualDensity: VisualDensity.compact,
-    onPressed: () => SDSheet(closeLabel: closeLabel, child: SDExplainSheet(title: title, message: message)).show<void>(context),
-    icon: SDIcon(SDGlyph.info, size: SDIconSize.medium, color: context.sdTheme.muted),
-  );
+  Widget build(BuildContext context) {
+    return IconButton(
+      tooltip: tooltip,
+      visualDensity: VisualDensity.compact,
+      onPressed: () => SDSheet(closeLabel: closeLabel, child: SDExplainSheet(title: title, message: message)).show<void>(context),
+      icon: SDIcon(SDGlyph.info, size: SDIconSize.medium, color: context.sdTheme.muted),
+    );
+  }
 }

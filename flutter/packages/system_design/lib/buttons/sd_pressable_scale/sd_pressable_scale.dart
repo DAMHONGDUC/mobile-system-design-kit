@@ -22,22 +22,24 @@ class _SDPressableScaleState extends State<SDPressableScale> {
   void _set(bool pressed) => setState(() => _pressed = pressed);
 
   @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    label: widget.label,
-    excludeSemantics: true,
-    onTap: widget.onTap,
-    child: GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTapDown: (TapDownDetails _) => _set(true),
-      onTapUp: (TapUpDetails _) => _set(false),
-      onTapCancel: () => _set(false),
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: widget.label,
+      excludeSemantics: true,
       onTap: widget.onTap,
-      child: AnimatedScale(
-        scale: _pressed && !SDMotion.reduced(context) ? SDPressableScale.pressedScale : 1,
-        duration: SDMotion.of(context, SDMotion.fast),
-        child: widget.child,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTapDown: (TapDownDetails _) => _set(true),
+        onTapUp: (TapUpDetails _) => _set(false),
+        onTapCancel: () => _set(false),
+        onTap: widget.onTap,
+        child: AnimatedScale(
+          scale: _pressed && !SDMotion.reduced(context) ? SDPressableScale.pressedScale : 1,
+          duration: SDMotion.of(context, SDMotion.fast),
+          child: widget.child,
+        ),
       ),
-    ),
-  );
+    );
+  }
 }

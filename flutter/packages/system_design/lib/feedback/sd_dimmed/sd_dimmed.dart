@@ -9,12 +9,14 @@ class SDDimmed extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => IgnorePointer(
-        ignoring: !enabled,
-        child: AnimatedOpacity(
-          opacity: enabled ? 1 : SDTheme.disabledOpacity,
-          duration: SDMotion.of(context, SDMotion.fast),
-          child: child,
-        ),
-      );
+  Widget build(BuildContext context) {
+        return IgnorePointer(
+          ignoring: !enabled,
+          child: AnimatedOpacity(
+            opacity: enabled ? 1 : SDTheme.disabledOpacity,
+            duration: SDMotion.of(context, SDMotion.fast),
+            child: child,
+          ),
+        );
+      }
 }
