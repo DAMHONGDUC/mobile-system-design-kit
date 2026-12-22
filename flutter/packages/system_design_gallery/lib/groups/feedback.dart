@@ -17,6 +17,7 @@ final GalleryGroup feedbackGroup = GalleryGroup('Feedback', <GalleryEntry>[
     'SDTagPill',
     (BuildContext _) => const SampleRow(<Widget>[
       SDTagPill(label: 'Default'),
+      SDTagPill(label: 'Its own colour', color: Color(0xFF8E3BC0)),
       ColoredBox(color: Color(0xFF6B8E5A), child: Padding(padding: EdgeInsets.all(12), child: SDTagPill(label: 'Album', icon: SDGlyph.add, onMedia: true))),
     ]),
   ),

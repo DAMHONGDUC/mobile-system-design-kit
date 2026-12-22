@@ -17,6 +17,8 @@ final GalleryGroup buttonsGroup = GalleryGroup('Buttons', <GalleryEntry>[
       for (final SDButtonVariant variant in SDButtonVariant.values) SDButton(label: variant.name, variant: variant, onPressed: nothing),
       const SDButton(label: 'With an icon', icon: Icons.photo_camera_rounded, onPressed: nothing),
       const SDButton(label: 'Disabled', onPressed: null),
+      const SDButton(label: 'Working', busy: true, onPressed: nothing),
+      const Row(spacing: 8, children: <Widget>[SDButton(label: 'Small', size: SDButtonSize.small, onPressed: nothing), SDButton(label: 'Small', icon: SDGlyph.add, size: SDButtonSize.small, variant: SDButtonVariant.secondary, onPressed: nothing)]),
     ]),
   ),
   GalleryEntry(

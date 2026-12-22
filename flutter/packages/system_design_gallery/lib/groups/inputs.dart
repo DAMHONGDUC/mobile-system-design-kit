@@ -13,6 +13,8 @@ final GalleryGroup inputsGroup = GalleryGroup('Inputs', <GalleryEntry>[
       DemoField((TextEditingController text, FocusNode focus) => SDTextField(controller: text, focusNode: focus, hint: 'Title')),
       DemoField(text: 'Coffee', (TextEditingController text, FocusNode focus) => SDTextField(controller: text, focusNode: focus)),
       DemoField(text: '0', (TextEditingController text, FocusNode focus) => SDTextField(controller: text, focusNode: focus, errorText: 'Enter an amount')),
+      DemoField((TextEditingController text, FocusNode focus) => SDTextField(controller: text, focusNode: focus, label: 'Price', isRequired: true, hint: '0.00', helper: 'What the buyer pays', prefixIcon: Icons.sell_outlined, suffix: const Padding(padding: EdgeInsets.all(12), child: SDText('USD', kind: SDTextKind.caption)))),
+      DemoField(text: 'Set by your plan', (TextEditingController text, FocusNode focus) => SDTextField(controller: text, focusNode: focus, label: 'Off', enabled: false)),
     ]),
   ),
   GalleryEntry(
@@ -60,6 +62,7 @@ final GalleryGroup inputsGroup = GalleryGroup('Inputs', <GalleryEntry>[
     'SDChoiceChip',
     (BuildContext _) => SampleRow(<Widget>[
       for (final bool on in <bool>[true, false]) Demo<bool>(on, (bool value, ValueChanged<bool> set) => SDChoiceChip(label: 'Food', selected: value, onTap: () => set(!value))),
+      for (final bool on in <bool>[true, false]) SDChoiceChip(label: 'Newest', selected: on, opensSheet: true, onTap: nothing),
     ]),
   ),
   GalleryEntry(

@@ -16,6 +16,7 @@ final GalleryGroup overlaysGroup = GalleryGroup('Overlays', <GalleryEntry>[
     'SDSheet',
     (BuildContext context) => Samples(<Widget>[
       _sheet(const SDText('A sheet', kind: SDTextKind.title)),
+      Builder(builder: (BuildContext context) => Material(color: context.sdTheme.surface, child: const SDSheet(closeLabel: 'Close', title: 'With its title', child: SDText('The body')))),
       SDButton(
         label: 'Open one',
         variant: SDButtonVariant.secondary,
@@ -29,6 +30,15 @@ final GalleryGroup overlaysGroup = GalleryGroup('Overlays', <GalleryEntry>[
     'SDOptionRow',
     (BuildContext _) => SDCard(
       child: Demo<int>(1, (int value, ValueChanged<int> set) => SDOptionRow<int>(label: 'Repeat', options: _options, selected: value, onChanged: set, closeLabel: 'Close')),
+    ),
+  ),
+  GalleryEntry(
+    'SDDialog',
+    (BuildContext _) => const SDDialog(
+      title: 'Keep this photo?',
+      body: 'It is only on this phone.',
+      icon: SDGlyph.warning,
+      actions: <Widget>[SDButton(label: 'Keep', onPressed: nothing), SDButton(label: 'Later', variant: SDButtonVariant.secondary, onPressed: nothing)],
     ),
   ),
   GalleryEntry('SDConfirmDialog', (BuildContext _) => const SDConfirmDialog(title: 'Delete account?', body: 'This cannot be undone.', confirmLabel: 'Delete', cancelLabel: 'Keep it')),
