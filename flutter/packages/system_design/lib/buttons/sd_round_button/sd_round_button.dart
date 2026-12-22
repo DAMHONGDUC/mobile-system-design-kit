@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:system_design_theme/system_design_theme.dart';
 
+import '../../feedback/sd_count_badge/sd_count_badge.dart';
 import '../../surfaces/sd_glass/sd_glass.dart';
 import '../../surfaces/sd_icon/sd_icon.dart';
 
@@ -65,34 +66,13 @@ class SDRoundButton extends StatelessWidget {
                   Positioned(
                     top: SDSpacingConstant.h2,
                     right: SDSpacingConstant.w2,
-                    child: _CountBadge(count: badge),
+                    child: SDCountBadge(count: badge),
                   ),
               ],
             ),
           ),
         ),
       ),
-    );
-  }
-}
-
-/// The small red count on a round button.
-class _CountBadge extends StatelessWidget {
-  const _CountBadge({required this.count});
-
-  final int count;
-
-  @override
-  Widget build(BuildContext context) {
-    final SDTheme theme = context.sdTheme;
-    final double size = SDSpacingConstant.w16;
-
-    return Container(
-      constraints: BoxConstraints(minWidth: size, minHeight: size),
-      padding: EdgeInsets.symmetric(horizontal: SDSpacingConstant.w4),
-      decoration: BoxDecoration(color: theme.danger, borderRadius: BorderRadius.circular(SDSpacingConstant.r999), border: Border.all(color: theme.background, width: SDSpacingConstant.h2 / 2)),
-      alignment: Alignment.center,
-      child: Text(count > 9 ? '9+' : '$count', style: SDTextStyle.captionStrong(theme).copyWith(color: theme.onPrimary, fontSize: SDSpacingConstant.sp10, height: 1)),
     );
   }
 }
