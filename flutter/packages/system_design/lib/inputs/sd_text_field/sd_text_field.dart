@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_design_theme/system_design_theme.dart';
 
+import '../../surfaces/sd_icon/sd_icon.dart';
 import '../sd_first_letter_formatter/sd_first_letter_formatter.dart';
 
 /// The one text input: every field in the app is this, so they share fill, focus ring and the light [SDTheme.hint] placeholder.
@@ -26,6 +27,14 @@ class SDTextField extends StatelessWidget {
     this.minLines,
     this.maxLines = 1,
     this.capitalize = false,
+    this.label,
+    this.isRequired = false,
+    this.helper,
+    this.prefixIcon,
+    this.suffix,
+    this.enabled = true,
+    this.autofillHints,
+    this.onEditingComplete,
   });
 
   final TextEditingController controller;
@@ -54,12 +63,31 @@ class SDTextField extends StatelessWidget {
   /// A title or description: each sentence starts with a capital, the first letter always.
   final bool capitalize;
 
+  /// Names the field above it, in a form; a field alone in its card is named by the card.
+  final String? label;
+
+  /// Marks [label] with a star.
+  final bool isRequired;
+
+  /// A line under the field; the error takes its place.
+  final String? helper;
+  final IconData? prefixIcon;
+
+  /// At the field's end, such as a unit or a scan button.
+  final Widget? suffix;
+  final bool enabled;
+  final List<String>? autofillHints;
+  final VoidCallback? onEditingComplete;
+
   @override
   Widget build(BuildContext context) {
     final SDTheme theme = context.sdTheme;
     final OutlineInputBorder border = OutlineInputBorder(borderRadius: BorderRadius.circular(SDSpacingConstant.r12), borderSide: BorderSide.none);
 
-    return TextField(
+    final Widget field = TextField(
+      enabled: enabled,
+      autofillHints: autofillHints,
+      onEditingComplete: onEditingComplete,
       controller: controller,
       focusNode: focusNode,
       minLines: minLines,
@@ -79,6 +107,18 @@ class SDTextField extends StatelessWidget {
         hintText: hint,
         // Same metrics as the text, so a large amount hint sits on the cursor's baseline.
         hintStyle: (style ?? SDTextStyle.body(theme)).copyWith(color: theme.hint),
+        helperText: helper,
+        helperMaxLines: 3,
+        helperStyle: SDTextStyle.caption(theme),
+        errorMaxLines: 3,
+        prefixIcon: switch (prefixIcon) {
+          final IconData glyph => Center(widthFactor: 1, heightFactor: 1, child: Padding(padding: EdgeInsetsDirectional.only(start: SDSpacingConstant.w16, end: SDSpacingConstant.w8), child: SDIcon(glyph, color: theme.faint))),
+          null => null,
+        },
+        prefixIconConstraints: const BoxConstraints(),
+        suffixIcon: suffix,
+        suffixIconConstraints: BoxConstraints(minHeight: SDDimension.touchTarget),
+        disabledBorder: border,
         errorText: errorText,
         errorStyle: SDTextStyle.caption(theme).copyWith(color: theme.danger),
         filled: !plain,
@@ -92,5 +132,25 @@ class SDTextField extends StatelessWidget {
         focusedErrorBorder: border.copyWith(borderSide: BorderSide(color: theme.danger)),
       ),
     );
+    final Widget shown = enabled ? field : Opacity(opacity: SDTheme.disabledOpacity, child: field);
+
+    return switch (label) {
+      final String name => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: SDSpacingConstant.w4),
+            child: Text.rich(
+              TextSpan(text: name, children: <InlineSpan>[if (isRequired) TextSpan(text: ' *', style: TextStyle(color: theme.danger))]),
+              style: SDTextStyle.overline(theme),
+            ),
+          ),
+          SizedBox(height: SDSpacingConstant.h6),
+          shown,
+        ],
+      ),
+      null => shown,
+    };
   }
 }
