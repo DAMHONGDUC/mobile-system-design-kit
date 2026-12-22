@@ -41,6 +41,14 @@ void main() {
     await tester.pump(SDNotice.visibleFor);
   });
 
+  testWidgets('dismiss takes it away at once', (WidgetTester tester) async {
+    await _show(tester, <String>['Saved']);
+    SDNotice.dismiss();
+    await tester.pump();
+
+    expect(find.text('Saved'), findsNothing);
+  });
+
   testWidgets('a tap on a notice reaches what is under it', (WidgetTester tester) async {
     int taps = 0;
 

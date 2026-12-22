@@ -19,6 +19,12 @@ class SDNotice extends StatelessWidget {
 
   static const Duration visibleFor = Duration(seconds: 3);
 
+  /// Takes away the notice that is up, such as when the tab it speaks of is left.
+  static void dismiss() {
+    _shown?.remove();
+    _shown = null;
+  }
+
   final String message;
   final SDNoticeKind kind;
 
@@ -64,7 +70,7 @@ extension SDNoticePresenter on SDNotice {
         child: this,
       ),
     );
-    _shown?.remove();
+    SDNotice.dismiss();
     _shown = entry;
     overlay.insert(entry);
   }
