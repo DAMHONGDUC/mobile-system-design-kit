@@ -8,7 +8,7 @@ import '../../surfaces/sd_glass/sd_glass.dart';
 import '../../surfaces/sd_glyph/sd_glyph.dart';
 import '../../surfaces/sd_icon/sd_icon.dart';
 
-enum SDNoticeKind { success, error }
+enum SDNoticeKind { success, error, info }
 
 /// A short message drawn into the root overlay, so it shows above sheets too.
 /// The kind picks a different icon, so colour is never the only signal.
@@ -23,13 +23,17 @@ class SDNotice extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final SDTheme theme = context.sdTheme;
-    final bool isError = kind == SDNoticeKind.error;
+    final (IconData icon, Color color) = switch (kind) {
+      SDNoticeKind.success => (SDGlyph.check, theme.success),
+      SDNoticeKind.error => (SDGlyph.warning, theme.danger),
+      SDNoticeKind.info => (SDGlyph.info, theme.primary),
+    };
     final Widget body = Padding(
       padding: EdgeInsets.symmetric(horizontal: SDSpacingConstant.w16, vertical: SDSpacingConstant.h12),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          SDIcon(isError ? SDGlyph.warning : SDGlyph.check, color: isError ? theme.danger : theme.success),
+          SDIcon(icon, color: color),
           SizedBox(width: SDSpacingConstant.w8),
           Flexible(child: Text(message, style: SDTextStyle.bodyStrong(theme))),
         ],

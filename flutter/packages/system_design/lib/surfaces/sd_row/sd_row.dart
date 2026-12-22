@@ -3,10 +3,13 @@ import 'package:system_design_theme/system_design_theme.dart';
 
 /// Label on the left, value or control on the right; one settings / form row.
 class SDRow extends StatelessWidget {
-  const SDRow({super.key, required this.label, this.subtitle, this.trailing, this.onTap, this.emphasized = false});
+  const SDRow({super.key, required this.label, this.subtitle, this.leading, this.trailing, this.onTap, this.emphasized = false});
 
   final String label;
   final String? subtitle;
+
+  /// An icon or picture before the label.
+  final Widget? leading;
   final Widget? trailing;
   final VoidCallback? onTap;
 
@@ -32,6 +35,8 @@ class SDRow extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: SDSpacingConstant.w20, vertical: SDSpacingConstant.h8),
           child: Row(
             children: <Widget>[
+              ?leading,
+              if (leading != null) SizedBox(width: SDSpacingConstant.w12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
