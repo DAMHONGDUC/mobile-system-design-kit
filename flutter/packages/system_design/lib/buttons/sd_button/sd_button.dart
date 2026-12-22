@@ -42,6 +42,7 @@ class SDButton extends StatelessWidget {
     };
     final StadiumBorder shape = StadiumBorder(side: outline == null ? BorderSide.none : BorderSide(color: outline, width: SDDimension.stroke));
     final Widget? mark = leading;
+    final SDIconSize iconSize = small ? SDIconSize.small : SDIconSize.medium;
     // Liquid Glass: the button becomes glass, a filled one tinted with its colour.
     final bool glass = context.sdLook.glass;
     final Widget button = Material(
@@ -59,9 +60,13 @@ class SDButton extends StatelessWidget {
               mainAxisSize: mark == null ? MainAxisSize.min : MainAxisSize.max,
               children: <Widget>[
                 if (busy && mark == null)
-                  ...<Widget>[SDLoading(color: foreground), SizedBox(width: SDSpacingConstant.w8)]
+                  // The ring stands in the icon's own box, so the button keeps its width while it waits.
+                  ...<Widget>[
+                    SizedBox.square(dimension: icon == null ? null : iconSize.dimension, child: Center(widthFactor: 1, child: SDLoading(color: foreground))),
+                    SizedBox(width: SDSpacingConstant.w8),
+                  ]
                 else if (icon case final IconData glyph)
-                  ...<Widget>[SDIcon(glyph, size: small ? SDIconSize.small : SDIconSize.medium, color: foreground), SizedBox(width: SDSpacingConstant.w8)],
+                  ...<Widget>[SDIcon(glyph, size: iconSize, color: foreground), SizedBox(width: SDSpacingConstant.w8)],
                 if (mark != null) ...<Widget>[
                   SizedBox.square(
                     dimension: SDDimension.socialLogo,
