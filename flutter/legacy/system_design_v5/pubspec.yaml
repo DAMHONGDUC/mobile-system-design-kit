@@ -27,7 +27,7 @@ dependencies:
   path_provider: ^2.1.5
   # The layer every generation shares; never another generation (WIDGET_RULES.md).
   system_design_core:
-    path: ../system_design_core
+    path: ../../packages/system_design_core
   video_player: ^2.10.0
   video_thumbnail: ^0.5.6
 

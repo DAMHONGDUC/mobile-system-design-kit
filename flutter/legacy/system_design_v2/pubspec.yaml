@@ -1,5 +1,5 @@
-name: system_design_v3
-description: Design system v3 — Reseller Studio's widget generation.
+name: system_design_v2
+description: Design system v2 — BaroEase's widget generation.
 version: 0.1.0
 publish_to: none
 
@@ -7,17 +7,19 @@ environment:
   sdk: ^3.12.2
 
 dependencies:
+  auto_size_text: ^3.0.0
+  fl_chart: ^1.2.0
   flutter:
     sdk: flutter
+  flutter_svg: ^2.3.0
   # Pinned exactly: every published version is a prerelease, and a caret on a
   # prerelease would let a future 0.2.x in mid-release. Bump deliberately.
   liquid_glass_renderer: 0.2.0-dev.4
-  loading_animation_widget: ^1.3.0
   # The icon font the generation draws, the same family the host app uses.
   material_symbols_icons: ^4.2960.0
   # The layer every generation shares; never another generation (WIDGET_RULES.md).
   system_design_core:
-    path: ../system_design_core
+    path: ../../packages/system_design_core
 
 dev_dependencies:
   flutter_lints: ^6.0.0
