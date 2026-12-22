@@ -93,7 +93,8 @@ extension SDSheetPresenter on SDSheet {
 /// The field being typed in loses focus first, so closing the sheet never hands it the keyboard back.
 /// [sheet] is an [SDSheet], or an app's widget that builds one with its own strings.
 /// Off [dismissible], neither a drag, a tap outside nor the back gesture leaves it.
-Future<T?> showSDSheet<T>(BuildContext context, {required Widget sheet, bool dismissible = true}) {
+/// Off [draggable], only a drag does not: for a body that is itself dragged, such as a map or a model to turn.
+Future<T?> showSDSheet<T>(BuildContext context, {required Widget sheet, bool dismissible = true, bool draggable = true}) {
   FocusManager.instance.primaryFocus?.unfocus();
 
   return showModalBottomSheet<T>(
@@ -101,7 +102,7 @@ Future<T?> showSDSheet<T>(BuildContext context, {required Widget sheet, bool dis
     useRootNavigator: true,
     isScrollControlled: true,
     isDismissible: dismissible,
-    enableDrag: dismissible,
+    enableDrag: dismissible && draggable,
     backgroundColor: context.sdTheme.surface,
     elevation: 0,
     clipBehavior: Clip.antiAlias,

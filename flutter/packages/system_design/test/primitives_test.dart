@@ -69,6 +69,26 @@ void main() {
     expect(await closed, isNull);
   });
 
+  testWidgets('a sheet with a body to drag stays when it is dragged, and still closes', (WidgetTester tester) async {
+    late BuildContext host;
+
+    await pumpHost(tester, Builder(builder: (BuildContext context) {
+      host = context;
+
+      return const SizedBox();
+    }));
+
+    showSDSheet<void>(host, draggable: false, sheet: const SDSheet(closeLabel: 'Close', child: SizedBox(height: 200)));
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(SDSheet), const Offset(0, 400));
+    await tester.pumpAndSettle();
+    expect(find.byType(SDSheet), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Close'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SDSheet), findsNothing);
+  });
+
   testWidgets('the floating button is glass only in the glass look', (WidgetTester tester) async {
     final SDFloatingButton button = SDFloatingButton(icon: SDGlyph.add, label: 'Add', onTap: () {});
 
