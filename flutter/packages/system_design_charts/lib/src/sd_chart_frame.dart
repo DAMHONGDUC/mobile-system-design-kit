@@ -16,14 +16,16 @@ class SDChartFrame extends StatelessWidget {
   final double? height;
 
   @override
-  Widget build(BuildContext context) => Semantics(
-    label: summary,
-    container: true,
-    child: ExcludeSemantics(
-      child: Padding(
-        padding: EdgeInsets.all(SDSpacingConstant.w16),
-        child: SizedBox(height: height ?? SDChartStyle.plotHeight, child: child),
+  Widget build(BuildContext context) {
+    return Semantics(
+      label: summary,
+      container: true,
+      child: ExcludeSemantics(
+        child: Padding(
+          padding: EdgeInsets.all(SDSpacingConstant.w16),
+          child: SizedBox(height: height ?? SDChartStyle.plotHeight, child: child),
+        ),
       ),
-    ),
-  );
+    );
+  }
 }

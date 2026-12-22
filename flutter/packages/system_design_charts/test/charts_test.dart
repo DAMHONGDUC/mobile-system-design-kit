@@ -16,10 +16,12 @@ const SDTheme _theme = SDTheme(
 Future<void> _pump(WidgetTester tester, Widget child) => tester.pumpWidget(
   ScreenUtilInit(
     designSize: const Size(390, 844),
-    builder: (BuildContext _, Widget? _) => MaterialApp(
-      theme: ThemeData(extensions: const <ThemeExtension<dynamic>>[_theme]),
-      home: Scaffold(body: Center(child: child)),
-    ),
+    builder: (BuildContext _, Widget? _) {
+      return MaterialApp(
+        theme: ThemeData(extensions: const <ThemeExtension<dynamic>>[_theme]),
+        home: Scaffold(body: Center(child: child)),
+      );
+    },
   ),
 );
 

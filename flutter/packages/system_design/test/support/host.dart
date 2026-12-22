@@ -34,10 +34,12 @@ final class HostTheme extends SDTheme {
 Future<void> pumpHost(WidgetTester tester, Widget child, {SDStyle style = SDStyle.classic}) => tester.pumpWidget(
   ScreenUtilInit(
     designSize: const Size(390, 844),
-    builder: (BuildContext context, Widget? _) => MaterialApp(
-      theme: ThemeData(extensions: <ThemeExtension<dynamic>>[hostTheme, SDLook(style)]),
-      home: Scaffold(body: Center(child: child)),
-    ),
+    builder: (BuildContext context, Widget? _) {
+      return MaterialApp(
+        theme: ThemeData(extensions: <ThemeExtension<dynamic>>[hostTheme, SDLook(style)]),
+        home: Scaffold(body: Center(child: child)),
+      );
+    },
   ),
 );
 

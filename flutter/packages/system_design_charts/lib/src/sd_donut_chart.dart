@@ -21,22 +21,24 @@ class SDDonutChart extends StatelessWidget {
   final Widget? center;
 
   @override
-  Widget build(BuildContext context) => Stack(
-    alignment: Alignment.center,
-    children: <Widget>[
-      PieChart(
-        duration: SDMotion.of(context, SDMotion.base),
-        PieChartData(
-          startDegreeOffset: -90,
-          sectionsSpace: SDSpacingConstant.w2,
-          centerSpaceRadius: SDSpacingConstant.r48,
-          sections: <PieChartSectionData>[
-            for (final SDDonutSlice slice in slices)
-              if (slice.value > 0) PieChartSectionData(value: slice.value, color: slice.color, radius: SDSpacingConstant.r24, showTitle: false),
-          ],
+  Widget build(BuildContext context) {
+    return Stack(
+      alignment: Alignment.center,
+      children: <Widget>[
+        PieChart(
+          duration: SDMotion.of(context, SDMotion.base),
+          PieChartData(
+            startDegreeOffset: -90,
+            sectionsSpace: SDSpacingConstant.w2,
+            centerSpaceRadius: SDSpacingConstant.r48,
+            sections: <PieChartSectionData>[
+              for (final SDDonutSlice slice in slices)
+                if (slice.value > 0) PieChartSectionData(value: slice.value, color: slice.color, radius: SDSpacingConstant.r24, showTitle: false),
+            ],
+          ),
         ),
-      ),
-      ?center,
-    ],
-  );
+        ?center,
+      ],
+    );
+  }
 }

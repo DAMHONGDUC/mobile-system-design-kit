@@ -29,17 +29,21 @@ final class SDChartStyle {
         interval: interval,
         reservedSize: leftAxisWidth,
         // The top of the axis is headroom, not a value.
-        getTitlesWidget: (double at, TitleMeta meta) => at == meta.max ? const SizedBox.shrink() : Text(value(at), style: axisLabel(theme)),
+        getTitlesWidget: (double at, TitleMeta meta) {
+          return at == meta.max ? const SizedBox.shrink() : Text(value(at), style: axisLabel(theme));
+        },
       ),
     ),
     bottomTitles: AxisTitles(
       sideTitles: SideTitles(
         showTitles: true,
         reservedSize: bottomAxisHeight,
-        getTitlesWidget: (double at, TitleMeta _) => Padding(
-          padding: EdgeInsets.only(top: SDSpacingConstant.h6),
-          child: Text(label(at.toInt()) ?? '', style: axisLabel(theme)),
-        ),
+        getTitlesWidget: (double at, TitleMeta _) {
+          return Padding(
+            padding: EdgeInsets.only(top: SDSpacingConstant.h6),
+            child: Text(label(at.toInt()) ?? '', style: axisLabel(theme)),
+          );
+        },
       ),
     ),
   );
