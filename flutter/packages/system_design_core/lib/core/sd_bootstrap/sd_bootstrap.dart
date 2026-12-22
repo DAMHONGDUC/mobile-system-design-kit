@@ -9,8 +9,8 @@ import '../common/sd_logger.dart';
 ///
 /// The name is what the log line says, so it reads as the sentence a person
 /// would write: `Firebase`, `Google Sign-In`, `Billing`.
-class SdBootstrapStep {
-  const SdBootstrapStep({required this.name, required this.run});
+class SDBootstrapStep {
+  const SDBootstrapStep({required this.name, required this.run});
 
   /// What this step brings up, for the log.
   final String name;
@@ -28,7 +28,7 @@ class SdBootstrapStep {
 /// the launch with it — while the SDKs themselves are the host's and this
 /// package imports none of them (`WIDGET_RULES.md`, "no vendor SDK, ever").
 /// So the ordering, the guarding, the logging and the three error hooks live
-/// here; the steps arrive as [SdBootstrapStep]s.
+/// here; the steps arrive as [SDBootstrapStep]s.
 ///
 /// **Each step is guarded on its own; there is no `try` around all of them.**
 /// The concerns are independent, and one `try` around the lot lets the first
@@ -40,7 +40,7 @@ class SdBootstrapStep {
 /// — and it could not be built anyway: the guarded zone catches whatever a
 /// step rethrows, so a `halt` would look like it worked while `runApp` was
 /// silently skipped. A step whose absence makes the app useless says so on
-/// screen, from inside the app — which is what [SdBootstrap.onStepFailed] is
+/// screen, from inside the app — which is what [SDBootstrap.onStepFailed] is
 /// for: it hands the host the failure so the tree it builds a moment later can
 /// render it. Telling is not refusing, and the app still starts.
 ///
@@ -51,15 +51,15 @@ class SdBootstrapStep {
 ///   where an un-awaited `Future` that failed ends up;
 /// - the guarded zone's own handler — anything the other two miss.
 ///
-/// All three report through `SdLogger.fatal`: nothing caught them, so they are
+/// All three report through `SDLogger.fatal`: nothing caught them, so they are
 /// crashes, and a crash filed as non-fatal never moves the crash-free rate.
 ///
-/// **Nothing slow belongs in [SdBootstrapStep].** Everything here runs before
+/// **Nothing slow belongs in [SDBootstrapStep].** Everything here runs before
 /// the first frame, where the only thing on screen is the platform launch
 /// image — so work a user could be shown a splash for belongs in a widget
 /// above the app, not in this list.
-final class SdBootstrap {
-  const SdBootstrap._();
+final class SDBootstrap {
+  const SDBootstrap._();
 
   /// Bring [steps] up in order inside a guarded zone, then `runApp` [builder].
   ///
@@ -70,15 +70,15 @@ final class SdBootstrap {
   /// failure this class exists to prevent.
   static Future<void> run({
     required String logTag,
-    required List<SdBootstrapStep> steps,
+    required List<SDBootstrapStep> steps,
     required Widget Function() builder,
-    void Function(SdBootstrapStep step, Object error)? onStepFailed,
+    void Function(SDBootstrapStep step, Object error)? onStepFailed,
   }) async {
     await runZonedGuarded<Future<void>>(
       () async {
         WidgetsFlutterBinding.ensureInitialized();
 
-        for (final SdBootstrapStep step in steps) {
+        for (final SDBootstrapStep step in steps) {
           await _runStep(logTag, step, onStepFailed);
         }
 
@@ -87,7 +87,7 @@ final class SdBootstrap {
         runApp(builder());
       },
       (Object error, StackTrace stackTrace) {
-        SdLogger.fatal(
+        SDLogger.fatal(
           logTag,
           'Uncaught zone error',
           error: error,
@@ -99,17 +99,17 @@ final class SdBootstrap {
 
   static Future<void> _runStep(
     String logTag,
-    SdBootstrapStep step,
-    void Function(SdBootstrapStep step, Object error)? onStepFailed,
+    SDBootstrapStep step,
+    void Function(SDBootstrapStep step, Object error)? onStepFailed,
   ) async {
     try {
       await step.run();
 
-      SdLogger.info(logTag, 'Started', <String, String>{'step': step.name});
+      SDLogger.info(logTag, 'Started', <String, String>{'step': step.name});
     } catch (error, stackTrace) {
       // The console line may be the whole report: the step that failed can be
       // the crash reporter itself, in which case there is nowhere to send it.
-      SdLogger.error(
+      SDLogger.error(
         logTag,
         'Failed to start',
         error: error,
@@ -121,7 +121,7 @@ final class SdBootstrap {
       try {
         onStepFailed?.call(step, error);
       } catch (handlerError, handlerStack) {
-        SdLogger.error(
+        SDLogger.error(
           logTag,
           'Failure handler threw',
           error: handlerError,
@@ -134,7 +134,7 @@ final class SdBootstrap {
 
   static void _installErrorHooks(String logTag) {
     FlutterError.onError = (FlutterErrorDetails details) {
-      SdLogger.fatal(
+      SDLogger.fatal(
         logTag,
         'Flutter framework error',
         error: details.exception,
@@ -143,7 +143,7 @@ final class SdBootstrap {
     };
 
     PlatformDispatcher.instance.onError = (Object error, StackTrace stack) {
-      SdLogger.fatal(
+      SDLogger.fatal(
         logTag,
         'Uncaught platform error',
         error: error,
@@ -157,3 +157,7 @@ final class SdBootstrap {
     };
   }
 }
+
+// The name before the kit had one version, for `flutter/legacy/`: deleted with that folder.
+typedef SdBootstrapStep = SDBootstrapStep;
+typedef SdBootstrap = SDBootstrap;

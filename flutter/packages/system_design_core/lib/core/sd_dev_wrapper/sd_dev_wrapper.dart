@@ -22,10 +22,10 @@ part 'sd_dev_wrapper_tag.dart';
 /// binary and is exactly the one nobody can otherwise identify.
 ///
 /// **It draws a tag and nothing else.** It used to carry the fresh-install
-/// check too; that is `SdFreshInstall`, the host awaits it before `runApp`,
+/// check too; that is `SDFreshInstall`, the host awaits it before `runApp`,
 /// and it never belonged behind a widget whose job is decoration.
-class SdDevWrapper extends StatelessWidget {
-  const SdDevWrapper({
+class SDDevWrapper extends StatelessWidget {
+  const SDDevWrapper({
     required this.child,
     required this.envName,
     this.buildName = '',
@@ -67,7 +67,7 @@ class SdDevWrapper extends StatelessWidget {
             // off the view itself — otherwise the slab sits on the clock.
             top: MediaQueryData.fromView(View.of(context)).padding.top,
             right: 0,
-            child: IgnorePointer(child: _SdDevWrapperTag(label: _label)),
+            child: IgnorePointer(child: _SDDevWrapperTag(label: _label)),
           ),
         ],
       ),
@@ -81,13 +81,16 @@ class SdDevWrapper extends StatelessWidget {
     final StringBuffer buffer = StringBuffer(envName.toUpperCase());
 
     if (buildName.isNotEmpty) {
-      buffer.write('${_SdDevWrapperConstant.separator}$buildName');
+      buffer.write('${_SDDevWrapperConstant.separator}$buildName');
     }
     if (buildNumber.isNotEmpty) {
-      buffer.write(buildName.isEmpty ? _SdDevWrapperConstant.separator : ' ');
+      buffer.write(buildName.isEmpty ? _SDDevWrapperConstant.separator : ' ');
       buffer.write('($buildNumber)');
     }
 
     return buffer.toString();
   }
 }
+
+// The name before the kit had one version, for `flutter/legacy/`: deleted with that folder.
+typedef SdDevWrapper = SDDevWrapper;

@@ -10,7 +10,7 @@
 /// nothing exported here may import `package:flutter/*`.
 ///
 /// `core.dart` re-exports this file, so a widget that already imports the
-/// package index gets [SdLogger] without a second import.
+/// package index gets [SDLogger] without a second import.
 library;
 
 export 'core/common/sd_crash_reporter.dart';
