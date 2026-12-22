@@ -22,7 +22,11 @@ class SDTagPill extends StatelessWidget {
     final Widget text = Text(label, maxLines: 1, style: SDTextStyle.captionStrong(theme).copyWith(color: color));
 
     return DecoratedBox(
-      decoration: BoxDecoration(color: onMedia ? theme.surface.withValues(alpha: SDTheme.onMediaOpacity) : theme.accentSoft, borderRadius: BorderRadius.circular(SDSpacingConstant.r999)),
+      decoration: BoxDecoration(
+        color: onMedia ? theme.surface.withValues(alpha: SDTheme.onMediaOpacity) : theme.accentSoft, borderRadius: BorderRadius.circular(SDSpacingConstant.r999),
+        // A white label on a white picture needs an edge.
+        border: onMedia ? Border.all(color: theme.line, width: SDDimension.hairline) : null,
+      ),
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: SDSpacingConstant.w8, vertical: SDSpacingConstant.h2),
         child: switch (icon) {
