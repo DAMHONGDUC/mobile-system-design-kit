@@ -144,7 +144,7 @@ class _SDSegmentedState<T> extends State<SDSegmented<T>> {
       onHorizontalDragEnd: (_) => _release(),
       onHorizontalDragCancel: _release,
       child: Padding(
-        padding: EdgeInsets.all(SDSpacingConstant.w4),
+        padding: EdgeInsets.all(SDDimension.segmentTrack),
         child: Stack(
           key: _stackKey,
           children: <Widget>[

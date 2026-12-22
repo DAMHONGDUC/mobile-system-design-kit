@@ -12,8 +12,14 @@ final class SDDimension {
   /// Minimum tap target on both platforms.
   static double get touchTarget => SDSpacingConstant.r44;
 
-  /// One pill of a segmented control; with the track's 4 on each side the control is 48 tall.
+  /// One pill of a segmented control.
   static double get segmentHeight => SDSpacingConstant.r40;
+
+  /// The whole segmented control, its track included, for a header that keeps room for one.
+  static double get segmentedHeight => segmentHeight + segmentTrack * 2;
+
+  /// The track showing on each side of the pills.
+  static double get segmentTrack => SDSpacingConstant.w4;
 
   /// The pill at the top of every sheet.
   static double get sheetGrabberWidth => SDSpacingConstant.w36;

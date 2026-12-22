@@ -55,4 +55,10 @@ void main() {
       await tester.pumpAndSettle();
     }
   });
+
+  testWidgets('the segmented control is as tall as SDDimension says', (WidgetTester tester) async {
+    await pumpHost(tester, Center(child: SDSegmented<int>(segments: const <SDSegment<int>>[SDSegment<int>(0, 'One'), SDSegment<int>(1, 'Two')], selected: 0, onChanged: (int _) {})));
+
+    expect(tester.getSize(find.byType(SDSegmented<int>)).height, closeTo(SDDimension.segmentedHeight, 0.01));
+  });
 }
