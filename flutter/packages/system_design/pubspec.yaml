@@ -1,6 +1,6 @@
-name: system_design_v6
-description: Design system v6 — the flat card and Liquid Glass generation, on material_ui.
-version: 0.1.0
+name: system_design
+description: The one Flutter UI version - every component, in the flat card and Liquid Glass looks.
+version: 1.0.0
 publish_to: none
 
 environment:
@@ -12,9 +12,8 @@ dependencies:
   flutter_svg: ^2.3.0
   # Material's own package, in place of flutter/material.dart, which newer Flutter versions deprecate.
   material_ui: ^1.1.0
-  # The layer every generation shares; never another generation (WIDGET_RULES.md).
-  system_design_core:
-    path: ../system_design_core
+  system_design_theme:
+    path: ../system_design_theme
 
 dev_dependencies:
   flutter_lints: ^6.0.0

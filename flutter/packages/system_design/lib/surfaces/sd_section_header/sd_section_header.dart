@@ -1,0 +1,45 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:system_design_theme/system_design_theme.dart';
+
+/// Sentence-case header above a group ("Security").
+class SDSectionHeader extends StatelessWidget {
+  const SDSectionHeader(this.text, {super.key, this.info, this.action});
+
+  final String text;
+
+  /// The group's explanation, behind an info icon right after the header; never a paragraph under the group.
+  final Widget? info;
+
+  /// A control for the whole group, such as Edit, at the header's far end.
+  final Widget? action;
+
+  @override
+  Widget build(BuildContext context) {
+    final Widget label = Text(text, style: SDTextStyle.overline(context.sdTheme));
+
+    final Widget title = switch (info) {
+      final Widget button => Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Flexible(child: label),
+          button,
+        ],
+      ),
+      null => label,
+    };
+
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: SDSpacingConstant.w4),
+      child: switch (action) {
+        final Widget control => Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: <Widget>[
+            Flexible(child: title),
+            control,
+          ],
+        ),
+        null => title,
+      },
+    );
+  }
+}
