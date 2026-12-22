@@ -15,25 +15,31 @@ List<SDDonutSlice> _slices(SDTheme theme) => <SDDonutSlice>[
 final GalleryGroup chartsGroup = GalleryGroup('Charts (add-on)', <GalleryEntry>[
   GalleryEntry(
     'SDBarChart',
-    (BuildContext _) => SDCardSection(
-      title: 'Days with an attack',
-      child: SDChartFrame(
-        summary: 'Seven in March, the most of four months',
-        child: SDBarChart(
-          tooltip: (double value) => '${value.toInt()} days',
-          bars: const <SDBar>[SDBar(value: 3, label: 'Jan'), SDBar(value: 5, label: 'Feb'), SDBar(value: 7, label: 'Mar'), SDBar(value: 2, label: 'Apr')],
+    (BuildContext _) {
+      return SDCardSection(
+        title: 'Days with an attack',
+        child: SDChartFrame(
+          summary: 'Seven in March, the most of four months',
+          child: SDBarChart(
+            tooltip: (double value) => '${value.toInt()} days',
+            bars: const <SDBar>[SDBar(value: 3, label: 'Jan'), SDBar(value: 5, label: 'Feb'), SDBar(value: 7, label: 'Mar'), SDBar(value: 2, label: 'Apr')],
+          ),
         ),
-      ),
-    ),
+      );
+    },
   ),
   GalleryEntry(
     'SDDonutChart',
-    (BuildContext context) => SDCard(
-      child: SDChartFrame(
-        summary: 'Food is half of all spending',
-        child: SDDonutChart(slices: _slices(context.sdTheme), center: const SDText('10', kind: SDTextKind.title)),
-      ),
-    ),
+    (BuildContext context) {
+      return SDCard(
+        child: SDChartFrame(
+          summary: 'Food is half of all spending',
+          child: SDDonutChart(slices: _slices(context.sdTheme), center: const SDText('10', kind: SDTextKind.title)),
+        ),
+      );
+    },
   ),
-  GalleryEntry('SDDonutLegend', (BuildContext context) => Samples(<Widget>[SDDonutLegend(slices: _slices(context.sdTheme))])),
+  GalleryEntry('SDDonutLegend', (BuildContext context) {
+    return Samples(<Widget>[SDDonutLegend(slices: _slices(context.sdTheme))]);
+  }),
 ]);

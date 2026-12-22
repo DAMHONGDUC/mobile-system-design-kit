@@ -15,7 +15,9 @@ class _DemoState<T> extends State<Demo<T>> {
   late T _value = widget.initial;
 
   @override
-  Widget build(BuildContext context) => widget.builder(_value, (T next) => setState(() => _value = next));
+  Widget build(BuildContext context) {
+    return widget.builder(_value, (T next) => setState(() => _value = next));
+  }
 }
 
 /// A text controller that lives as long as the field shown.
@@ -41,7 +43,9 @@ class _DemoFieldState extends State<DemoField> {
   }
 
   @override
-  Widget build(BuildContext context) => widget.builder(_controller, _focus);
+  Widget build(BuildContext context) {
+    return widget.builder(_controller, _focus);
+  }
 }
 
 /// Samples of one component under each other.
@@ -51,7 +55,9 @@ class Samples extends StatelessWidget {
   final List<Widget> children;
 
   @override
-  Widget build(BuildContext context) => Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 12, children: children);
+  Widget build(BuildContext context) {
+    return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 12, children: children);
+  }
 }
 
 /// Samples side by side at their own size.
@@ -61,7 +67,9 @@ class SampleRow extends StatelessWidget {
   final List<Widget> children;
 
   @override
-  Widget build(BuildContext context) => Wrap(spacing: 12, runSpacing: 12, crossAxisAlignment: WrapCrossAlignment.center, children: children);
+  Widget build(BuildContext context) {
+    return Wrap(spacing: 12, runSpacing: 12, crossAxisAlignment: WrapCrossAlignment.center, children: children);
+  }
 }
 
 void nothing() {}

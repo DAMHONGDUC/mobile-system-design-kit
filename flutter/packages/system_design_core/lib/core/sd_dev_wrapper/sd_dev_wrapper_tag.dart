@@ -8,40 +8,42 @@ class _SDDevWrapperTag extends StatelessWidget {
   final String label;
 
   @override
-  Widget build(BuildContext context) => ExcludeSemantics(
-    child: ClipRRect(
-      borderRadius: const BorderRadius.only(
-        bottomLeft: Radius.circular(_SDDevWrapperConstant.radius),
-      ),
-      child: ColoredBox(
-        color: _SDDevWrapperConstant.background,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: _SDDevWrapperConstant.paddingCross,
-            vertical: _SDDevWrapperConstant.paddingAlong,
-          ),
-          // Reads top-to-bottom, so the strip stays a strip: a horizontal
-          // banner long enough to hold a version covers real UI.
-          child: RotatedBox(
-            quarterTurns: 1,
-            child: Text(
-              label,
-              maxLines: 1,
-              softWrap: false,
-              style: const TextStyle(
-                color: _SDDevWrapperConstant.foreground,
-                fontSize: _SDDevWrapperConstant.fontSize,
-                fontWeight: FontWeight.w700,
-                height: 1,
-                letterSpacing: _SDDevWrapperConstant.letterSpacing,
-                decoration: TextDecoration.none,
+  Widget build(BuildContext context) {
+    return ExcludeSemantics(
+      child: ClipRRect(
+        borderRadius: const BorderRadius.only(
+          bottomLeft: Radius.circular(_SDDevWrapperConstant.radius),
+        ),
+        child: ColoredBox(
+          color: _SDDevWrapperConstant.background,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: _SDDevWrapperConstant.paddingCross,
+              vertical: _SDDevWrapperConstant.paddingAlong,
+            ),
+            // Reads top-to-bottom, so the strip stays a strip: a horizontal
+            // banner long enough to hold a version covers real UI.
+            child: RotatedBox(
+              quarterTurns: 1,
+              child: Text(
+                label,
+                maxLines: 1,
+                softWrap: false,
+                style: const TextStyle(
+                  color: _SDDevWrapperConstant.foreground,
+                  fontSize: _SDDevWrapperConstant.fontSize,
+                  fontWeight: FontWeight.w700,
+                  height: 1,
+                  letterSpacing: _SDDevWrapperConstant.letterSpacing,
+                  decoration: TextDecoration.none,
+                ),
               ),
             ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /// What the strip is made of.

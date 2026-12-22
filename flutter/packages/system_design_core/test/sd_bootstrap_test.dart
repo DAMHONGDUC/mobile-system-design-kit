@@ -13,7 +13,9 @@ const String _logTag = 'Bootstrap';
 SDBootstrapStep _step(String name, List<String> started) =>
     SDBootstrapStep(name: name, run: () async => started.add(name));
 
-Widget _app() => const Text('app', textDirection: TextDirection.ltr);
+Widget _app() {
+  return const Text('app', textDirection: TextDirection.ltr);
+}
 
 void main() {
   setUp(() => SDLogger.enabled = false);

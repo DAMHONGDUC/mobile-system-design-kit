@@ -34,8 +34,9 @@ class SDNavPanelScope extends InheritedWidget {
   final String expandLabel;
 
   /// The panel beside [context], or null where there is none.
-  static SDNavPanelScope? of(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<SDNavPanelScope>();
+  static SDNavPanelScope? of(BuildContext context) {
+      return context.dependOnInheritedWidgetOfExactType<SDNavPanelScope>();
+    }
 
   @override
   bool updateShouldNotify(SDNavPanelScope oldWidget) =>
