@@ -42,20 +42,20 @@ import 'dart:ui' show Size;
 /// scaling *proportionally*. The extra width goes to layout — more columns, a
 /// centred column of a readable width — which is a decision a widget makes,
 /// not a multiplier.
-final class SdScreenScale {
-  const SdScreenScale._();
+final class SDScreenScale {
+  const SDScreenScale._();
 
   /// How much larger than the design a tablet is allowed to render.
   ///
   /// "The same app, at arm's length": type and touch targets grow enough that
   /// an iPad held further away reads like a phone held close, and not so much
   /// that the app looks like a phone screenshot blown up. Every number in
-  /// `SdSpacingConstant` moves by this and nothing else, so the rhythm between
+  /// `SDSpacingConstant` moves by this and nothing else, so the rhythm between
   /// them is exactly the one it was drawn at.
   ///
   /// 1.25, raised from 1.15 (owner's call, 2026-09-20): at 1.15 an iPad read as
   /// a phone layout with a lot of empty page around it. Anything above 1.25
-  /// wants a taller app bar than `SdAppBarV2.toolbarHeight` gives, and past
+  /// wants a taller app bar than `SDAppBarV2.toolbarHeight` gives, and past
   /// ~1.4 the app is the blown-up screenshot this class exists to prevent.
   static const double maxScale = 1.25;
 
@@ -82,3 +82,6 @@ final class SdScreenScale {
     );
   }
 }
+
+// The name before the kit had one version, for `flutter/legacy/`: deleted with that folder.
+typedef SdScreenScale = SDScreenScale;
