@@ -47,16 +47,18 @@ class SDSearchField extends StatelessWidget {
           ),
           ValueListenableBuilder<TextEditingValue>(
             valueListenable: controller,
-            builder: (BuildContext _, TextEditingValue query, Widget? _) => query.text.isEmpty
-                ? SizedBox(width: SDSpacingConstant.w16)
-                : IconButton(
-                    tooltip: clearLabel,
-                    onPressed: () {
-                      controller.clear();
-                      onChanged?.call('');
-                    },
-                    icon: SDIcon(SDGlyph.close, size: SDIconSize.small, color: theme.muted),
-                  ),
+            builder: (BuildContext _, TextEditingValue query, Widget? _) {
+                    return query.text.isEmpty
+                  ? SizedBox(width: SDSpacingConstant.w16)
+                  : IconButton(
+                      tooltip: clearLabel,
+                      onPressed: () {
+                        controller.clear();
+                        onChanged?.call('');
+                      },
+                      icon: SDIcon(SDGlyph.close, size: SDIconSize.small, color: theme.muted),
+                    );
+                  },
           ),
         ],
       ),

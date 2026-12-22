@@ -14,15 +14,17 @@ class SDPinnedSwitch extends StatelessWidget {
     final SDTheme theme = context.sdTheme;
 
     return SliverLayoutBuilder(
-      builder: (BuildContext _, SliverConstraints scroll) => PinnedHeaderSliver(
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: theme.background,
-            border: Border(bottom: BorderSide(color: scroll.scrollOffset > 0 ? theme.line : theme.background, width: SDDimension.hairline)),
+      builder: (BuildContext _, SliverConstraints scroll) {
+        return PinnedHeaderSliver(
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: theme.background,
+              border: Border(bottom: BorderSide(color: scroll.scrollOffset > 0 ? theme.line : theme.background, width: SDDimension.hairline)),
+            ),
+            child: Padding(padding: EdgeInsets.symmetric(horizontal: SDDimension.gutter, vertical: SDSpacingConstant.h8), child: child),
           ),
-          child: Padding(padding: EdgeInsets.symmetric(horizontal: SDDimension.gutter, vertical: SDSpacingConstant.h8), child: child),
-        ),
-      ),
+        );
+      },
     );
   }
 }

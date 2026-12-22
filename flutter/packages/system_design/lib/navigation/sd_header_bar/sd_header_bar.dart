@@ -96,18 +96,20 @@ class SDHeaderBar extends StatelessWidget implements PreferredSizeWidget {
     );
   }
 
-  Widget _title(Text text) => switch (onTitle) {
-    final VoidCallback open => Semantics(
-      button: true,
-      child: InkWell(
-        onTap: open,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          mainAxisAlignment: large ? MainAxisAlignment.start : MainAxisAlignment.center,
-          children: <Widget>[Flexible(child: text), SizedBox(width: SDSpacingConstant.w4), const SDIcon(SDGlyph.expand)],
+  Widget _title(Text text) {
+    return switch (onTitle) {
+      final VoidCallback open => Semantics(
+        button: true,
+        child: InkWell(
+          onTap: open,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: large ? MainAxisAlignment.start : MainAxisAlignment.center,
+            children: <Widget>[Flexible(child: text), SizedBox(width: SDSpacingConstant.w4), const SDIcon(SDGlyph.expand)],
+          ),
         ),
       ),
-    ),
-    null => text,
-  };
+      null => text,
+    };
+  }
 }

@@ -46,30 +46,32 @@ class SDNavPanel extends StatelessWidget {
         tween: Tween<double>(end: expanded ? width : 0),
         duration: SDMotion.of(context, SDMotion.base),
         curve: Curves.easeInOutCubic,
-        builder: (BuildContext _, double shown, Widget? content) => Stack(
-          children: <Widget>[
-            PositionedDirectional(start: shown, end: 0, top: 0, bottom: 0, child: content!),
-            // After the body, never before it: a route's modal barrier hides from screen readers all that is painted under it.
-            PositionedDirectional(
-              start: 0,
-              top: 0,
-              bottom: 0,
-              width: shown,
-              child: _NavPanelColumn(
-                width: width,
-                expanded: expanded,
-                children: <Widget>[
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: SDRoundButton(icon: SDGlyph.menu, label: collapseLabel, onTap: () => onExpanded(false)),
-                  ),
-                  SizedBox(height: SDSpacingConstant.h12),
-                  for (final (int index, SDGlassTab tab) in tabs.indexed) _NavPanelItem(tab: tab, selected: index == selected, onTap: () => onSelect(index)),
-                ],
+        builder: (BuildContext _, double shown, Widget? content) {
+          return Stack(
+            children: <Widget>[
+              PositionedDirectional(start: shown, end: 0, top: 0, bottom: 0, child: content!),
+              // After the body, never before it: a route's modal barrier hides from screen readers all that is painted under it.
+              PositionedDirectional(
+                start: 0,
+                top: 0,
+                bottom: 0,
+                width: shown,
+                child: _NavPanelColumn(
+                  width: width,
+                  expanded: expanded,
+                  children: <Widget>[
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: SDRoundButton(icon: SDGlyph.menu, label: collapseLabel, onTap: () => onExpanded(false)),
+                    ),
+                    SizedBox(height: SDSpacingConstant.h12),
+                    for (final (int index, SDGlassTab tab) in tabs.indexed) _NavPanelItem(tab: tab, selected: index == selected, onTap: () => onSelect(index)),
+                  ],
+                ),
               ),
-            ),
-          ],
-        ),
+            ],
+          );
+        },
         child: SDNavPanelScope(isExpanded: expanded, onExpand: () => onExpanded(true), expandLabel: expandLabel, child: body),
       ),
     );
