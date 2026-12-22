@@ -79,6 +79,7 @@ No component writes a colour, size, font or duration of its own.
 |---|---|
 | Two looks are one enum | Never two booleans, never a named constructor |
 | No `_buildX()` method | Extract a widget; past 80 lines, a `part` file |
+| No `=>` for a widget | Pass the widget itself, or write a body with `return`: builders, `build`, getters. `flutter/tool/widget_bodies.sh <folder>` finds them, in an app too |
 | Comments | Two lines at most: why, not what |
 
 ## Done when
