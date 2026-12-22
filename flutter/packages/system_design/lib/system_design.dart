@@ -14,6 +14,7 @@ export 'buttons/sd_glass_action_button/sd_glass_action_button.dart';
 export 'buttons/sd_info_button/sd_info_button.dart';
 export 'buttons/sd_pressable_scale/sd_pressable_scale.dart';
 export 'buttons/sd_round_button/sd_round_button.dart';
+export 'buttons/sd_social_button/sd_social_button.dart';
 export 'feedback/sd_banner/sd_banner.dart';
 export 'feedback/sd_dimmed/sd_dimmed.dart';
 export 'feedback/sd_empty_state/sd_empty_state.dart';
