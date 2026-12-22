@@ -64,9 +64,14 @@ class SDButton extends StatelessWidget {
       ),
     );
 
-    return Opacity(
-      opacity: enabled ? 1 : 0.4,
-      child: glass ? SDGlass(borderRadius: BorderRadius.circular(SDSpacingConstant.r999), tint: fill, shine: false, child: button) : button,
+    return Semantics(
+      container: true,
+      button: true,
+      enabled: enabled,
+      child: Opacity(
+        opacity: enabled ? 1 : 0.4,
+        child: glass ? SDGlass(borderRadius: BorderRadius.circular(SDSpacingConstant.r999), tint: fill, shine: false, child: button) : button,
+      ),
     );
   }
 }

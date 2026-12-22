@@ -79,4 +79,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(SDGlassActionButton), findsOneWidget);
   });
+
+  testWidgets('a button is read out as one, and as off when it is off', (WidgetTester tester) async {
+    final SemanticsHandle semantics = tester.ensureSemantics();
+
+    await pumpHost(tester, Column(children: <Widget>[SDButton(label: 'Save', onPressed: () {}), const SDButton(label: 'Skip', onPressed: null)]));
+
+    expect(tester.getSemantics(find.text('Save')), isSemantics(label: 'Save', isButton: true, isEnabled: true, hasTapAction: true));
+    expect(tester.getSemantics(find.text('Skip')), isSemantics(label: 'Skip', isButton: true, isEnabled: false));
+    semantics.dispose();
+  });
 }
