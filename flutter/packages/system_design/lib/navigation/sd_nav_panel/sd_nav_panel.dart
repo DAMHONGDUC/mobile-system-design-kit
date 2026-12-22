@@ -6,6 +6,7 @@ import '../../surfaces/sd_glyph/sd_glyph.dart';
 import '../../surfaces/sd_icon/sd_icon.dart';
 import '../sd_glass_tab_bar/sd_glass_tab_bar.dart';
 
+part 'sd_nav_panel_column.dart';
 part 'sd_nav_panel_item.dart';
 
 /// The tablet's place for the tabs: the same [SDGlassTab]s as the phone's bar, in the same order, down the side.
@@ -41,55 +42,41 @@ class SDNavPanel extends StatelessWidget {
 
     return Material(
       color: theme.background,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          AnimatedContainer(
-            duration: SDMotion.of(context, SDMotion.base),
-            curve: Curves.easeInOutCubic,
-            width: expanded ? width : 0,
-            clipBehavior: Clip.hardEdge,
-            decoration: BoxDecoration(
-              color: theme.surface,
-              border: BorderDirectional(end: BorderSide(color: theme.line, width: SDDimension.hairline)),
-            ),
-            // Laid out at full width and clipped, so nothing reflows while it slides.
-            child: OverflowBox(
-              alignment: AlignmentDirectional.topStart,
-              minWidth: width,
-              maxWidth: width,
-              child: ExcludeSemantics(
-                excluding: !expanded,
-                child: IgnorePointer(
-                  ignoring: !expanded,
-                  child: SafeArea(
-                    right: false,
-                    child: ListView(
-                      padding: EdgeInsets.all(SDSpacingConstant.w12),
-                      children: <Widget>[
-                        Align(
-                          alignment: AlignmentDirectional.centerStart,
-                          child: SDRoundButton(icon: SDGlyph.menu, label: collapseLabel, onTap: () => onExpanded(false)),
-                        ),
-                        SizedBox(height: SDSpacingConstant.h12),
-                        for (final (int index, SDGlassTab tab) in tabs.indexed) _NavPanelItem(tab: tab, selected: index == selected, onTap: () => onSelect(index)),
-                      ],
-                    ),
+      child: TweenAnimationBuilder<double>(
+        tween: Tween<double>(end: expanded ? width : 0),
+        duration: SDMotion.of(context, SDMotion.base),
+        curve: Curves.easeInOutCubic,
+        builder: (BuildContext _, double shown, Widget? content) => Stack(
+          children: <Widget>[
+            PositionedDirectional(start: shown, end: 0, top: 0, bottom: 0, child: content!),
+            // After the body, never before it: a route's modal barrier hides from screen readers all that is painted under it.
+            PositionedDirectional(
+              start: 0,
+              top: 0,
+              bottom: 0,
+              width: shown,
+              child: _NavPanelColumn(
+                width: width,
+                expanded: expanded,
+                children: <Widget>[
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: SDRoundButton(icon: SDGlyph.menu, label: collapseLabel, onTap: () => onExpanded(false)),
                   ),
-                ),
+                  SizedBox(height: SDSpacingConstant.h12),
+                  for (final (int index, SDGlassTab tab) in tabs.indexed) _NavPanelItem(tab: tab, selected: index == selected, onTap: () => onSelect(index)),
+                ],
               ),
             ),
-          ),
-          Expanded(
-            child: SDNavPanelScope(isExpanded: expanded, onExpand: () => onExpanded(true), expandLabel: expandLabel, child: body),
-          ),
-        ],
+          ],
+        ),
+        child: SDNavPanelScope(isExpanded: expanded, onExpand: () => onExpanded(true), expandLabel: expandLabel, child: body),
       ),
     );
   }
 }
 
-/// Opens a closed [SDNavPanel]; draws nothing on a phone or while the panel is open.
+/// Opens a closed [SDNavPanel]; draws nothing on a phone or while the panel is open. It goes first in a tab screen's header.
 class SDNavPanelToggle extends StatelessWidget {
   const SDNavPanelToggle({super.key});
 

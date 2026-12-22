@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:material_ui/material_ui.dart' show BuildContext, MediaQuery, MediaQueryData, View;
 import 'package:system_design_core/core.dart';
 
@@ -47,16 +45,19 @@ final class SDDimension {
   /// The round button inside the bar, and the one floating over a list.
   static double get navAddButton => SDSpacingConstant.r44;
 
+  static const double navPanelShare = 5;
+
   /// Space a scroll view leaves at its end so the last row sits clear of the floating bar.
   /// The home indicator inset is read from the view: a shell's Scaffold zeroes it for its body.
+  /// Beside a tablet's panel there is no bar, so its height is given back to the list.
   static double navClearance(BuildContext context) =>
-      MediaQueryData.fromView(View.of(context)).viewPadding.bottom + navHeight + SDSpacingConstant.h24;
+      MediaQueryData.fromView(View.of(context)).viewPadding.bottom + (SDNavPanelScope.of(context) == null ? navHeight : 0) + SDSpacingConstant.h24;
 
-  /// The widest one column of content gets, in window points: a longer line is hard to read.
-  static const double contentMaxWidth = 800;
+  /// The widest a panel gets, in window points; an ordinary screen has no ceiling (docs/guides/RESPONSIVE.md).
+  static const double panelMaxWidth = 800;
 
-  /// The tabs' panel down the side of a tablet: a fifth of the window, never too narrow for a label.
-  static double navPanelWidth(BuildContext context) => math.max(200, MediaQuery.sizeOf(context).width / 5);
+  /// The tabs' panel down the side of a tablet: a fifth of the window, in its own points.
+  static double navPanelWidth(BuildContext context) => MediaQuery.sizeOf(context).width / navPanelShare;
 
   /// Round icon or avatar at the start of a list row.
   static double get rowIcon => SDSpacingConstant.r40;
