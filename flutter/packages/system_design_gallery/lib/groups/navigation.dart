@@ -18,6 +18,7 @@ final GalleryGroup navigationGroup = GalleryGroup('Navigation', <GalleryEntry>[
       SDHeaderBar(title: 'Coffee', leadingLabel: 'Back', onLeading: nothing),
       SDHeaderBar(title: 'Backup', subtitle: '128 photos', leadingLabel: 'Close', onLeading: nothing, close: true),
       SDHeaderBar(title: 'Settings', subtitle: 'Version 1.0', leadingLabel: 'Back', onLeading: nothing, large: true),
+      SDHeaderBar(title: 'My shop', large: true, onTitle: nothing, actions: <Widget>[SDRoundButton(icon: SDGlyph.bellOn, label: 'News', onTap: nothing)]),
     ]),
   ),
   GalleryEntry(
