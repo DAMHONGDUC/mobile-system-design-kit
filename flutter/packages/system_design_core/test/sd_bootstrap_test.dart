@@ -10,22 +10,22 @@ import 'package:system_design_core/core.dart';
 /// is guarded on its own.
 const String _logTag = 'Bootstrap';
 
-SdBootstrapStep _step(String name, List<String> started) =>
-    SdBootstrapStep(name: name, run: () async => started.add(name));
+SDBootstrapStep _step(String name, List<String> started) =>
+    SDBootstrapStep(name: name, run: () async => started.add(name));
 
 Widget _app() => const Text('app', textDirection: TextDirection.ltr);
 
 void main() {
-  setUp(() => SdLogger.enabled = false);
+  setUp(() => SDLogger.enabled = false);
 
   testWidgets('brings every step up in order, then runs the app', (
     WidgetTester tester,
   ) async {
     final List<String> started = <String>[];
 
-    await SdBootstrap.run(
+    await SDBootstrap.run(
       logTag: _logTag,
-      steps: <SdBootstrapStep>[
+      steps: <SDBootstrapStep>[
         _step('Firebase', started),
         _step('Billing', started),
       ],
@@ -42,10 +42,10 @@ void main() {
   ) async {
     final List<String> started = <String>[];
 
-    await SdBootstrap.run(
+    await SDBootstrap.run(
       logTag: _logTag,
-      steps: <SdBootstrapStep>[
-        SdBootstrapStep(
+      steps: <SDBootstrapStep>[
+        SDBootstrapStep(
           name: 'Firebase',
           run: () async => throw StateError('no project configured'),
         ),

@@ -9,7 +9,7 @@ import 'package:system_design_core/common.dart';
 /// and the merge only works if an install that predates the stamp reads as an
 /// update rather than a reinstall. Get that wrong and the first launch after
 /// shipping this wipes a real user's session.
-class _InstallScoped implements SdInstallScopedStore {
+class _InstallScoped implements SDInstallScopedStore {
   _InstallScoped([Map<String, Object>? values])
     : values = values ?? <String, Object>{};
 
@@ -39,7 +39,7 @@ class _InstallScoped implements SdInstallScopedStore {
   }
 }
 
-class _DeviceScoped implements SdDeviceScopedStore {
+class _DeviceScoped implements SDDeviceScopedStore {
   _DeviceScoped([Map<String, Object>? values])
     : values = values ?? <String, Object>{};
 
@@ -69,7 +69,7 @@ class _DeviceScoped implements SdDeviceScopedStore {
 }
 
 /// A host that records the vendor calls instead of making them.
-class _Host implements SdFreshInstallHost {
+class _Host implements SDFreshInstallHost {
   _Host({this.isBackendReady = true});
 
   final List<String> calls = <String>[];
@@ -85,22 +85,22 @@ class _Host implements SdFreshInstallHost {
 }
 
 const String _logTag = 'Fresh Install';
-const String _stamp = SdFreshInstall.defaultStampKey;
+const String _stamp = SDFreshInstall.defaultStampKey;
 
 void main() {
   late _Host host;
 
   setUp(() {
-    SdLogger.enabled = false;
+    SDLogger.enabled = false;
     host = _Host();
   });
 
-  Future<SdFreshInstallOutcome> run({
+  Future<SDFreshInstallOutcome> run({
     required String buildStamp,
     required _InstallScoped installScoped,
     _DeviceScoped? deviceScoped,
     _Host? withHost,
-  }) => SdFreshInstall.run(
+  }) => SDFreshInstall.run(
     logTag: _logTag,
     buildStamp: buildStamp,
     installScoped: installScoped,
@@ -117,7 +117,7 @@ void main() {
 
       expect(
         await run(buildStamp: 'dev', installScoped: store),
-        SdFreshInstallOutcome.normalLaunch,
+        SDFreshInstallOutcome.normalLaunch,
       );
       expect(host.calls, isEmpty);
       expect(store.values['theme'], 'dark');
@@ -131,7 +131,7 @@ void main() {
 
       expect(
         await run(buildStamp: 'prod', installScoped: store),
-        SdFreshInstallOutcome.environmentChanged,
+        SDFreshInstallOutcome.environmentChanged,
       );
       expect(host.calls, <String>['signOut', 'clearCache']);
       expect(store.cleared, isTrue);
@@ -148,7 +148,7 @@ void main() {
           installScoped: store,
           deviceScoped: _DeviceScoped(),
         ),
-        SdFreshInstallOutcome.firstInstall,
+        SDFreshInstallOutcome.firstInstall,
       );
       expect(host.calls, isEmpty);
       expect(store.values[_stamp], 'dev');
@@ -165,7 +165,7 @@ void main() {
           installScoped: _InstallScoped(),
           deviceScoped: keychain,
         ),
-        SdFreshInstallOutcome.reinstall,
+        SDFreshInstallOutcome.reinstall,
       );
       expect(host.calls, <String>['signOut', 'clearCache']);
       expect(keychain.cleared, isTrue);
@@ -176,7 +176,7 @@ void main() {
       // store is a first install and never a reinstall.
       expect(
         await run(buildStamp: 'dev', installScoped: _InstallScoped()),
-        SdFreshInstallOutcome.firstInstall,
+        SDFreshInstallOutcome.firstInstall,
       );
       expect(host.calls, isEmpty);
     });
@@ -198,7 +198,7 @@ void main() {
           installScoped: store,
           deviceScoped: _DeviceScoped(<String, Object>{'session': 'abc'}),
         ),
-        SdFreshInstallOutcome.update,
+        SDFreshInstallOutcome.update,
       );
       expect(host.calls, isEmpty);
       expect(store.cleared, isFalse);
@@ -231,7 +231,7 @@ void main() {
 
       expect(
         await run(buildStamp: 'dev', installScoped: store),
-        SdFreshInstallOutcome.update,
+        SDFreshInstallOutcome.update,
       );
       expect(store.values['onboarding_seen'], true);
       expect(store.values[_stamp], 'dev');
@@ -254,13 +254,13 @@ void main() {
 
   test('a store that throws still starts the app, unstamped', () async {
     expect(
-      await SdFreshInstall.run(
+      await SDFreshInstall.run(
         logTag: _logTag,
         buildStamp: 'dev',
         installScoped: _ThrowingStore(),
         host: _Host(),
       ),
-      SdFreshInstallOutcome.normalLaunch,
+      SDFreshInstallOutcome.normalLaunch,
     );
   });
 }

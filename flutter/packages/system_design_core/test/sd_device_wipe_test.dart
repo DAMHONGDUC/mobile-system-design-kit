@@ -9,20 +9,20 @@ import 'package:system_design_core/common.dart';
 /// steps after it. Written twice, it drifted twice.
 const String _logTag = 'Fresh Install';
 
-SdDeviceWipeStep _step(String name, List<String> ran) =>
-    SdDeviceWipeStep(name: name, run: () async => ran.add(name));
+SDDeviceWipeStep _step(String name, List<String> ran) =>
+    SDDeviceWipeStep(name: name, run: () async => ran.add(name));
 
 void main() {
-  setUp(() => SdLogger.enabled = false);
+  setUp(() => SDLogger.enabled = false);
 
-  group('SdDeviceWipe', () {
+  group('SDDeviceWipe', () {
     test('runs every step in the order it was given', () async {
       final List<String> ran = <String>[];
 
-      await SdDeviceWipe.run(
+      await SDDeviceWipe.run(
         logTag: _logTag,
         reason: 'Reinstall',
-        steps: <SdDeviceWipeStep>[
+        steps: <SDDeviceWipeStep>[
           _step('first', ran),
           _step('second', ran),
           _step('third', ran),
@@ -35,11 +35,11 @@ void main() {
     test('a step that throws does not cost the steps after it', () async {
       final List<String> ran = <String>[];
 
-      await SdDeviceWipe.run(
+      await SDDeviceWipe.run(
         logTag: _logTag,
         reason: 'Environment changed',
-        steps: <SdDeviceWipeStep>[
-          SdDeviceWipeStep(
+        steps: <SDDeviceWipeStep>[
+          SDDeviceWipeStep(
             name: 'throws',
             run: () async => throw StateError('no Firebase app'),
           ),
@@ -53,11 +53,11 @@ void main() {
     test('a step whose `when` is false is skipped', () async {
       final List<String> ran = <String>[];
 
-      await SdDeviceWipe.run(
+      await SDDeviceWipe.run(
         logTag: _logTag,
         reason: 'Environment changed',
-        steps: <SdDeviceWipeStep>[
-          SdDeviceWipeStep(
+        steps: <SDDeviceWipeStep>[
+          SDDeviceWipeStep(
             name: 'skipped',
             when: () => false,
             run: () async => ran.add('skipped'),
@@ -76,13 +76,13 @@ void main() {
       final List<String> ran = <String>[];
 
       await expectLater(
-        SdDeviceWipe.run(
+        SDDeviceWipe.run(
           logTag: _logTag,
           reason: 'Reinstall',
-          steps: <SdDeviceWipeStep>[
-            SdDeviceWipeStep(
+          steps: <SDDeviceWipeStep>[
+            SDDeviceWipeStep(
               name: 'halts',
-              onFailure: SdDeviceWipeFailure.halt,
+              onFailure: SDDeviceWipeFailure.halt,
               run: () async => throw StateError('keychain unavailable'),
             ),
             _step('never', ran),

@@ -2,27 +2,27 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:system_design_core/core/sd_breakpoint.dart';
 
 void main() {
-  group('SdBreakpointConstant.of', () {
+  group('SDBreakpointConstant.of', () {
     test('every phone is compact', () {
-      expect(SdBreakpointConstant.of(320), SdBreakpoint.compact);
-      expect(SdBreakpointConstant.of(390), SdBreakpoint.compact);
-      expect(SdBreakpointConstant.of(440), SdBreakpoint.compact);
+      expect(SDBreakpointConstant.of(320), SDBreakpoint.compact);
+      expect(SDBreakpointConstant.of(390), SDBreakpoint.compact);
+      expect(SDBreakpointConstant.of(440), SDBreakpoint.compact);
     });
 
     test('a tablet held upright is medium', () {
-      expect(SdBreakpointConstant.of(744), SdBreakpoint.medium);
-      expect(SdBreakpointConstant.of(834), SdBreakpoint.medium);
+      expect(SDBreakpointConstant.of(744), SDBreakpoint.medium);
+      expect(SDBreakpointConstant.of(834), SDBreakpoint.medium);
     });
 
     test('a tablet on its side is expanded', () {
-      expect(SdBreakpointConstant.of(1024), SdBreakpoint.expanded);
-      expect(SdBreakpointConstant.of(1366), SdBreakpoint.expanded);
+      expect(SDBreakpointConstant.of(1024), SDBreakpoint.expanded);
+      expect(SDBreakpointConstant.of(1366), SDBreakpoint.expanded);
     });
 
     test('isWide is false only for a phone', () {
-      expect(SdBreakpoint.compact.isWide, isFalse);
-      expect(SdBreakpoint.medium.isWide, isTrue);
-      expect(SdBreakpoint.expanded.isWide, isTrue);
+      expect(SDBreakpoint.compact.isWide, isFalse);
+      expect(SDBreakpoint.medium.isWide, isTrue);
+      expect(SDBreakpoint.expanded.isWide, isTrue);
     });
   });
 }
