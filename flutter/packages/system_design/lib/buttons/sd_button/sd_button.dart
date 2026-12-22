@@ -16,8 +16,9 @@ class SDButton extends StatelessWidget {
   final SDButtonVariant variant;
   final IconData? icon;
 
-  /// A mark held at the start edge, given the label's colour; the button then fills the width and the label stays centred.
-  final Widget Function(Color foreground)? leading;
+  /// A mark held at the start edge; the button then fills the width and the label stays centred.
+  /// Its [IconTheme] has the label's colour.
+  final Widget? leading;
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +32,7 @@ class SDButton extends StatelessWidget {
       SDButtonVariant.danger => (null, theme.danger, theme.danger),
     };
     final StadiumBorder shape = StadiumBorder(side: outline == null ? BorderSide.none : BorderSide(color: outline, width: SDDimension.stroke));
-    final Widget? mark = leading?.call(foreground);
+    final Widget? mark = leading;
     // Liquid Glass: the button becomes glass, a filled one tinted with its colour.
     final bool glass = context.sdLook.glass;
     final Widget button = Material(
@@ -49,7 +50,10 @@ class SDButton extends StatelessWidget {
               mainAxisSize: mark == null ? MainAxisSize.min : MainAxisSize.max,
               children: <Widget>[
                 if (icon case final IconData glyph) ...<Widget>[SDIcon(glyph, color: foreground), SizedBox(width: SDSpacingConstant.w8)],
-                if (mark != null) ...<Widget>[SizedBox.square(dimension: SDDimension.socialLogo, child: mark), SizedBox(width: SDSpacingConstant.w8)],
+                if (mark != null) ...<Widget>[
+                  SizedBox.square(dimension: SDDimension.socialLogo, child: IconTheme.merge(data: IconThemeData(color: foreground), child: mark)),
+                  SizedBox(width: SDSpacingConstant.w8),
+                ],
                 // Long labels and large text sizes shorten the label instead of overflowing the pill.
                 Flexible(
                   fit: mark == null ? FlexFit.loose : FlexFit.tight,

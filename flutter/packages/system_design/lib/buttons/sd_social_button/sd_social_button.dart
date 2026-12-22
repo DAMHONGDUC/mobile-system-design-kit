@@ -27,16 +27,21 @@ class SDSocialButton extends StatelessWidget {
   final SDButtonVariant variant;
 
   @override
-  Widget build(BuildContext context) => SDButton(
-    label: label,
-    onPressed: onPressed,
-    variant: variant,
-    leading: (Color foreground) => SvgPicture.asset(
-      provider.logo,
-      width: SDDimension.socialLogo,
-      height: SDDimension.socialLogo,
-      theme: SvgTheme(currentColor: foreground),
-      excludeFromSemantics: true,
-    ),
+  Widget build(BuildContext context) => SDButton(label: label, onPressed: onPressed, variant: variant, leading: _SocialLogo(provider));
+}
+
+/// A one-colour logo such as Apple's takes the label's colour; one with its own colours keeps them.
+class _SocialLogo extends StatelessWidget {
+  const _SocialLogo(this.provider);
+
+  final SDSocialProvider provider;
+
+  @override
+  Widget build(BuildContext context) => SvgPicture.asset(
+    provider.logo,
+    width: SDDimension.socialLogo,
+    height: SDDimension.socialLogo,
+    theme: SvgTheme(currentColor: IconTheme.of(context).color ?? context.sdTheme.ink),
+    excludeFromSemantics: true,
   );
 }
