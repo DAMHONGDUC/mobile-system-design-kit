@@ -30,12 +30,16 @@ class _GlassTabItem extends StatelessWidget {
           child: showLabel
               ? MediaQuery.withClampedTextScaling(
                   maxScaleFactor: maxTextScale,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      icon,
-                      Text(tab.label, maxLines: 1, overflow: TextOverflow.ellipsis, style: SDTextStyle.note(theme).copyWith(color: color, fontWeight: SDTextStyle.semibold)),
-                    ],
+                  // A short bar (a phone on its side) shrinks the pair instead of cutting the label.
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        icon,
+                        Text(tab.label, maxLines: 1, overflow: TextOverflow.ellipsis, style: SDTextStyle.note(theme).copyWith(color: color, fontWeight: SDTextStyle.semibold)),
+                      ],
+                    ),
                   ),
                 )
               : icon,
