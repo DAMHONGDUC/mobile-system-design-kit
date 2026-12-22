@@ -6,29 +6,40 @@ import '../../surfaces/sd_icon/sd_icon.dart';
 
 /// Bottom sheet container: rounded top, keyboard-aware, on the root navigator.
 class SDSheet extends StatelessWidget {
-  const SDSheet({super.key, required this.closeLabel, required this.child});
+  const SDSheet({super.key, required this.closeLabel, required this.child, this.title, this.heightFactor});
 
   /// The most of the screen's height a sheet may take (owner's rule); a taller body scrolls inside its own sheet.
   static const double maxHeightFactor = 0.8;
 
-  /// The close button's tooltip, read out too.
-  final String closeLabel;
+  /// The close button's tooltip, read out too; null leaves out the button and the grabber, for a sheet that must be answered.
+  final String? closeLabel;
+
+  /// Named here, the sheet's title clears the close button and stays put while [child] scrolls.
+  final String? title;
+
+  /// A share of the screen for a [child] that fills or scrolls by itself; null is as tall as the child.
+  final double? heightFactor;
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
     final SDTheme theme = context.sdTheme;
+    final double screen = MediaQuery.sizeOf(context).height;
+    final double? share = heightFactor;
 
     // The top bar of every sheet: a grabber over the content, and a close button at the right level with the sheet's title.
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: ConstrainedBox(
-        constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * maxHeightFactor),
+        constraints: BoxConstraints(maxHeight: screen * maxHeightFactor),
         child: SafeArea(
           top: false,
           child: Stack(
             children: <Widget>[
-              Padding(padding: EdgeInsets.fromLTRB(SDDimension.gutter, SDSpacingConstant.h24, SDDimension.gutter, SDDimension.bottomGap(context)), child: child),
+              Padding(padding: EdgeInsets.fromLTRB(SDDimension.gutter, SDSpacingConstant.h24, SDDimension.gutter, SDDimension.bottomGap(context)),
+                child: SizedBox(height: share == null ? null : screen * share, child: title == null ? child : _titled(theme)),
+              ),
+              if (closeLabel != null) ...<Widget>[
               Positioned(
                 top: SDSpacingConstant.h8,
                 left: 0,
@@ -50,34 +61,51 @@ class SDSheet extends StatelessWidget {
                   icon: SDIcon(SDGlyph.close, color: theme.muted),
                 ),
               ),
+              ],
             ],
           ),
         ),
       ),
     );
   }
+
+  Widget _titled(SDTheme theme) => Column(
+    mainAxisSize: heightFactor == null ? MainAxisSize.min : MainAxisSize.max,
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: <Widget>[
+      Padding(
+        padding: EdgeInsetsDirectional.only(end: closeLabel == null ? 0 : SDDimension.touchTarget),
+        child: Semantics(header: true, child: Text(title!, style: SDTextStyle.title(theme))),
+      ),
+      SizedBox(height: SDSpacingConstant.h16),
+      if (heightFactor == null) Flexible(child: child) else Expanded(child: child),
+    ],
+  );
 }
 
 extension SDSheetPresenter on SDSheet {
-  Future<T?> show<T>(BuildContext context) => showSDSheet<T>(context, sheet: this);
+  Future<T?> show<T>(BuildContext context) => showSDSheet<T>(context, sheet: this, dismissible: closeLabel != null);
 }
 
 /// Every sheet the same in both looks: the full screen width, rounded top corners, solid in the card colour (no glass, no gradient).
 /// The field being typed in loses focus first, so closing the sheet never hands it the keyboard back.
 /// [sheet] is an [SDSheet], or an app's widget that builds one with its own strings.
-Future<T?> showSDSheet<T>(BuildContext context, {required Widget sheet}) {
+/// Off [dismissible], neither a drag, a tap outside nor the back gesture leaves it.
+Future<T?> showSDSheet<T>(BuildContext context, {required Widget sheet, bool dismissible = true}) {
   FocusManager.instance.primaryFocus?.unfocus();
 
   return showModalBottomSheet<T>(
     context: context,
     useRootNavigator: true,
     isScrollControlled: true,
+    isDismissible: dismissible,
+    enableDrag: dismissible,
     backgroundColor: context.sdTheme.surface,
     elevation: 0,
     clipBehavior: Clip.antiAlias,
     constraints: const BoxConstraints(maxWidth: double.infinity),
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(SDSpacingConstant.r24))),
     sheetAnimationStyle: AnimationStyle(duration: SDMotion.of(context, SDMotion.base)),
-    builder: (BuildContext _) => sheet,
+    builder: (BuildContext _) => PopScope(canPop: dismissible, child: sheet),
   );
 }
