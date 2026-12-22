@@ -27,6 +27,9 @@
 ///
 /// v5 is Tuku Shop's alone: the `system_design_flutter` package ported here,
 /// router, bloc observer and media helpers included.
+///
+/// v6 (Penny) is not here: it is built on `material_ui`, which this umbrella's
+/// apps do not have. Import `package:system_design_v6/v6.dart`.
 library;
 
 export 'package:system_design_core/core.dart';

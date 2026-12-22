@@ -28,8 +28,8 @@ import 'package:system_design_core/common.dart'; // pure Dart, from domain/
 ```
 
 `system_design` (the kit root) is the umbrella: it re-exports every
-generation through `package:system_design/index.dart`, for apps that have not
-moved yet, and drags in every generation's dependencies with it.
+generation but v6 through `package:system_design/index.dart`, for apps that have
+not moved yet, and drags in every generation's dependencies with it.
 
 Then register the theme contract once, in the app's own `ThemeData`:
 
@@ -69,7 +69,7 @@ packages/
       common.dart               # pure-Dart entry point, safe from domain/
       core/                     # dimensions, startup, breakpoints, common/ (logger, ids, crash reporter)
       utils/
-  system_design_v3/             # one package per generation: v2, v3, v4, v5
+  system_design_v3/             # one package per generation: v2, v3, v4, v5, v6
     lib/
       v3.dart                   # the entry point an app on v3 imports
       sd_button_v3/
@@ -82,15 +82,34 @@ packages/
 the screenutil dimensions any version of the system measures in. It carries no
 look, so it carries no version.
 
-`v2`, `v3`, `v4`, and `v5` are isolated generations. Finances Calculator consumes
+`v2`, `v3`, `v4`, `v5`, and `v6` are isolated generations. Finances Calculator consumes
 `v4`; Tuku Shop consumes `v5`, ported from the `system_design_flutter`
-package and used by no other app. Prior generations remain frozen for their
+package and used by no other app; Penny consumes `v6`. Prior generations remain frozen for their
 existing products.
 
 Each generation owns everything that does have a look. A future generation
 gets its own package under `packages/`, depending on `system_design_core` and
 nothing else of the kit, and is re-exported from the umbrella `lib/index.dart`
 too, so an app can migrate widget by widget instead of all at once.
+
+**`v6` is the exception: it is not in the umbrella.** It is built on `material_ui`,
+the package Material moved to, while v2 to v5 import `flutter/material.dart`. The
+two have separate `Theme` and `Text` classes, and `material_ui` needs a newer
+Flutter than some apps on the umbrella pin.
+
+## What is in v6
+
+Flat cards with a hairline and no shadow, and Liquid Glass chrome on iOS 26 and
+later. The app registers two extensions, its `SdThemeV6` and an `SdLookV6`; its own
+palette may extend `SdThemeV6` to add the colours of its domain, as Penny's does.
+
+| Group | Names |
+|---|---|
+| Tokens | `SdThemeV6`, `SdLookV6`, `SdTextStyleV6`, `SdDimensionV6`, `SdMotionV6`, `SdIconSizeV6`, `SdGlyphV6` |
+| Chrome | `SdHeaderBarV6`, `SdGlassTabBarV6`, `SdGlassV6`, `SdGlassActionButtonV6`, `SdBottomActionsV6`, `SdFloatingAddV6`, `SdFloatingButtonV6` |
+| Controls | `SdButtonV6`, `SdRoundButtonV6`, `SdSegmentedV6`, `SdPinnedSwitchV6`, `SdSwitchV6`, `SdChoiceChipV6`, `SdChipStripV6`, `SdTextFieldV6`, `SdEditHighlightV6`, `SdFirstLetterFormatterV6` |
+| Surfaces | `SdCardV6`, `SdCardSectionV6`, `SdRowV6`, `SdSectionHeaderV6`, `SdDividerV6`, `SdSheetV6` / `showSdSheetV6`, `SdOptionSheetV6`, `SdOptionRowV6`, `SdExplainSheetV6`, `SdConfirmDialogV6`, `SdNoticeV6` |
+| Small pieces | `SdIconV6`, `SdRoundIconV6`, `SdEditIconV6`, `SdInfoButtonV6`, `SdStatusPillV6`, `SdTagPillV6`, `SdNotifyBadgeV6`, `SdErrorLineV6`, `SdEmptyStateV6`, `SdStepsV6`, `SdSwitchViewsV6`, `SdDimmedV6`, `SdKeyboardDismissV6` |
 
 ## What is in v2
 
