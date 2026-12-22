@@ -33,6 +33,19 @@ final GalleryGroup overlaysGroup = GalleryGroup('Overlays', <GalleryEntry>[
   ),
   GalleryEntry('SDConfirmDialog', (BuildContext _) => const SDConfirmDialog(title: 'Delete account?', body: 'This cannot be undone.', confirmLabel: 'Delete', cancelLabel: 'Keep it')),
   GalleryEntry(
+    'SDLoadingOverlay',
+    glass: true,
+    height: 240,
+    (BuildContext _) => const SDLoadingOverlay(
+      loading: true,
+      message: 'Signing in…',
+      child: Samples(<Widget>[
+        SDButton(label: 'Under it', onPressed: nothing),
+        SDButton(label: 'Not tappable', variant: SDButtonVariant.secondary, onPressed: nothing),
+      ]),
+    ),
+  ),
+  GalleryEntry(
     'SDNotice',
     glass: true,
     (BuildContext _) => SampleRow(<Widget>[for (final SDNoticeKind kind in SDNoticeKind.values) SDNotice(message: 'A ${kind.name} notice', kind: kind)]),
