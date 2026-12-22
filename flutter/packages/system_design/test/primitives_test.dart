@@ -1,3 +1,6 @@
+import 'dart:async';
+
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_design/system_design.dart';
@@ -78,7 +81,7 @@ void main() {
       return const SizedBox();
     }));
 
-    showSDSheet<void>(host, draggable: false, sheet: const SDSheet(closeLabel: 'Close', child: SizedBox(height: 200)));
+    unawaited(showSDSheet<void>(host, draggable: false, sheet: const SDSheet(closeLabel: 'Close', child: SizedBox(height: 200))));
     await tester.pumpAndSettle();
     await tester.drag(find.byType(SDSheet), const Offset(0, 400));
     await tester.pumpAndSettle();
