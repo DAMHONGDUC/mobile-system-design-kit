@@ -4,7 +4,8 @@ The look every app of ours shares, one UI version per platform. An app adds it a
 
 ```text
 app ──▶ system_design ──▶ system_design_theme ──▶ system_design_core
- └────▶ system_design_charts ──▶ system_design_theme      (only with charts)
+ ├────▶ system_design_charts ──▶ system_design_theme      (only with charts)
+ └────▶ system_design_media ──▶ system_design             (only with videos)
 ```
 
 | Folder | State |
@@ -21,6 +22,7 @@ app ──▶ system_design ──▶ system_design_theme ──▶ system_desig
 | `system_design_theme` | `SDTheme`, `SDTextStyle`, `SDDimension`, `SDMotion`, `SDLook` | Add-ons |
 | `system_design_core` | `SDLogger`, `SDId`, `SDBootstrap`, `SDFreshInstall`: no look | Data code, through `common.dart` |
 | `system_design_charts` | `SDBarChart`, `SDDonutChart` | An app with charts |
+| `system_design_media` | `SDPreviewMedia`, `SDVideoPlaceholder` | An app with videos |
 | `system_design_gallery` | An app that shows every component | Nobody |
 
 ## Add it to a Flutter app
