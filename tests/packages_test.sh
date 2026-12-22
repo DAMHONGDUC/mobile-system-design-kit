@@ -15,6 +15,8 @@ check() {
   [ ! -d test ] || "$FLUTTER" test --no-pub -r expanded
 }
 
+bash flutter/tool/widget_bodies.sh flutter/packages && echo "✔ widget bodies" || exit 1
+
 packages=(flutter/packages/*/ flutter/legacy/*/)
 pids=()
 for package in "${packages[@]}"; do
