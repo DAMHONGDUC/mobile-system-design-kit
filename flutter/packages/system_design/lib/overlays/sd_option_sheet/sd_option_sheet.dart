@@ -45,6 +45,7 @@ class SDOptionSheet<T> extends StatelessWidget {
             inMutuallyExclusiveGroup: true,
             label: option.label,
             excludeSemantics: true,
+            onTap: () => Navigator.of(context).pop(option.value),
             child: InkWell(
               borderRadius: BorderRadius.circular(SDSpacingConstant.r12),
               onTap: () => Navigator.of(context).pop(option.value),

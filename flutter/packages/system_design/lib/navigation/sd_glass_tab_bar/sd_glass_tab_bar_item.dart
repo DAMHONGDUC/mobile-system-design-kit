@@ -23,6 +23,7 @@ class _GlassTabItem extends StatelessWidget {
       selected: selected,
       label: tab.label,
       excludeSemantics: true,
+      onTap: onTap,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,

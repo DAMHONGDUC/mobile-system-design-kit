@@ -18,6 +18,12 @@ class SDOptionRow<T> extends StatelessWidget {
   /// The sheet's close button, read out.
   final String closeLabel;
 
+  Future<void> _pick(BuildContext context) async {
+    final T? picked = await SDOptionSheet<T>(title: label, options: options, selected: selected).show(context, closeLabel: closeLabel);
+
+    if (picked != null && picked != selected) onChanged(picked);
+  }
+
   @override
   Widget build(BuildContext context) {
     final SDTheme theme = context.sdTheme;
@@ -27,14 +33,11 @@ class SDOptionRow<T> extends StatelessWidget {
       button: true,
       label: '$label, $current',
       excludeSemantics: true,
+      onTap: () => _pick(context),
       child: SDRow(
         label: label,
         emphasized: true,
-        onTap: () async {
-          final T? picked = await SDOptionSheet<T>(title: label, options: options, selected: selected).show(context, closeLabel: closeLabel);
-
-          if (picked != null && picked != selected) onChanged(picked);
-        },
+        onTap: () => _pick(context),
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[

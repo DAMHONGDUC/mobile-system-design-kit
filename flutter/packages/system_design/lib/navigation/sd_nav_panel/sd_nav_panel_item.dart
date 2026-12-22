@@ -19,6 +19,7 @@ class _NavPanelItem extends StatelessWidget {
       selected: selected,
       label: tab.label,
       excludeSemantics: true,
+      onTap: onTap,
       child: Material(
         color: selected ? theme.accentSoft : Colors.transparent,
         borderRadius: corners,
