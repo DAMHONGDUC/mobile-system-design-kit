@@ -41,6 +41,9 @@ class SDTheme extends ThemeExtension<SDTheme> {
   /// The deeper tint of that card while its field is typed in, over its resting wash.
   static const double toneFocusOpacity = 0.12;
 
+  /// Over a screen that is held while something runs: as dark as the platform's own behind a dialog.
+  static const Color veil = Color(0x8A000000);
+
   final Color background;
   final Color surface;
   final Color ink;

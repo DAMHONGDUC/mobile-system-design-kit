@@ -47,6 +47,7 @@ export 'navigation/sd_steps/sd_steps.dart';
 export 'navigation/sd_switch_views/sd_switch_views.dart';
 export 'overlays/sd_confirm_dialog/sd_confirm_dialog.dart';
 export 'overlays/sd_explain_sheet/sd_explain_sheet.dart';
+export 'overlays/sd_loading_overlay/sd_loading_overlay.dart';
 export 'overlays/sd_notice/sd_notice.dart';
 export 'overlays/sd_option_row/sd_option_row.dart';
 export 'overlays/sd_option_sheet/sd_option_sheet.dart';
