@@ -41,12 +41,17 @@ generation and take no suffix. A widget is never renamed to `V3` on its own —
 a whole new generation gets a new folder next to `v2/`, and both ship at once while an
 app migrates.
 
-### There are three generations now, and they never import each other
+### There are five generations now, and they never import each other
 
 `v2/` is what **BaroEase** renders. `v3/` is what **Reseller Studio** renders. Both
-are frozen for their products. `v4/` is what **Finances Calculator** renders.
-**Each generation is its own package** (owner's rule) — `packages/system_design_v2` … `_v5`, each depending on `system_design_core` and on its own third-party packages only — so an app on one generation never resolves another's dependencies; v5's video plugins once pulled CocoaPods into an app that renders v3. The umbrella `system_design` re-exports them all from `lib/index.dart`, and they all live — this is the situation
+are frozen for their products. `v4/` is what **Finances Calculator** renders, `v5/` **Tuku Shop**, `v6/` **Penny**.
+**Each generation is its own package** (owner's rule) — `packages/system_design_v2` … `_v6`, each depending on `system_design_core` and on its own third-party packages only — so an app on one generation never resolves another's dependencies; v5's video plugins once pulled CocoaPods into an app that renders v3. The umbrella `system_design` re-exports v2 to v5 from `lib/index.dart`, and they all live — this is the situation
 the paragraph above describes, not a migration in progress.
+
+**`v6` stays out of the umbrella.** It is built on `material_ui`, v2 to v5 on
+`flutter/material.dart`: two sets of `Theme` and widget classes that do not mix, and
+`material_ui` needs a newer Flutter than some apps on the umbrella pin. Inside v6,
+never import `flutter/material.dart`.
 
 **`v3` is not a port of `v2`.** It repeats several widget names because both
 products need a button and a card, and it repeats several *token* names
