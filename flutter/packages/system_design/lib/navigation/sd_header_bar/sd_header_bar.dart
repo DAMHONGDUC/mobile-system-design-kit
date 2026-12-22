@@ -7,9 +7,12 @@ import '../../surfaces/sd_glyph/sd_glyph.dart';
 /// Top of a pushed screen, a round back or close button, then the title.
 /// [large] puts a 20-size title next to the button; otherwise a small title is centred.
 class SDHeaderBar extends StatelessWidget implements PreferredSizeWidget {
-  const SDHeaderBar({super.key, required this.title, required this.leadingLabel, required this.onLeading, this.large = false, this.close = false, this.actions = const <Widget>[]});
+  const SDHeaderBar({super.key, required this.title, this.subtitle, required this.leadingLabel, required this.onLeading, this.large = false, this.close = false, this.actions = const <Widget>[]});
 
   final String title;
+
+  /// One muted line under the title.
+  final String? subtitle;
 
   /// Read out for the round button, and what it does: back, or close when [close] is on.
   final String leadingLabel;
@@ -49,7 +52,19 @@ class SDHeaderBar extends StatelessWidget implements PreferredSizeWidget {
             children: <Widget>[
               button,
               SizedBox(width: SDSpacingConstant.w8),
-              Expanded(child: heading),
+              Expanded(
+                child: switch (subtitle) {
+                  final String text => Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: large ? CrossAxisAlignment.start : CrossAxisAlignment.center,
+                    children: <Widget>[
+                      heading,
+                      Text(text, maxLines: 1, overflow: TextOverflow.ellipsis, style: SDTextStyle.caption(theme)),
+                    ],
+                  ),
+                  null => heading,
+                },
+              ),
               SizedBox(width: SDSpacingConstant.w8),
               // A centred title stays centred: the end gets at least the button's width.
               ConstrainedBox(

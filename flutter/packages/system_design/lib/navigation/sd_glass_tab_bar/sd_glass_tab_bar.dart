@@ -9,16 +9,19 @@ part 'sd_glass_tab_bar_state.dart';
 
 /// One tab of [SDGlassTabBar].
 final class SDGlassTab {
-  const SDGlassTab({required this.icon, required this.label});
+  const SDGlassTab({required this.icon, required this.label, this.selectedIcon});
 
   final IconData icon;
+
+  /// Drawn while the tab is selected, such as the filled glyph; null keeps [icon].
+  final IconData? selectedIcon;
   final String label;
 }
 
 /// The iOS 26 tab bar: a glass capsule with a lens over the selected tab; dragging carries the lens, lifting opens that tab.
-/// [center] (the scan button) sits in the middle slot; the lens passes over it and never stops there.
+/// [center], when given, sits in the middle slot; the lens passes over it and never stops there.
 class SDGlassTabBar extends StatefulWidget {
-  const SDGlassTabBar({super.key, required this.tabs, required this.selected, required this.onSelect, required this.center});
+  const SDGlassTabBar({super.key, required this.tabs, required this.selected, required this.onSelect, this.center, this.showLabels = false});
 
   /// The lens grows a little while a finger carries it, as on iOS.
   static const double carriedScale = 1.08;
@@ -26,12 +29,17 @@ class SDGlassTabBar extends StatefulWidget {
   final List<SDGlassTab> tabs;
   final int selected;
   final ValueChanged<int> onSelect;
-  final Widget center;
+  final Widget? center;
+
+  /// Each tab's name under its icon; off, the bar is icons only and screen readers still get the name.
+  final bool showLabels;
 
   /// The middle slot, between the first and second half of [tabs].
   int get centerSlot => tabs.length ~/ 2;
 
-  int slotOf(int tab) => tab < centerSlot ? tab : tab + 1;
+  int get slots => tabs.length + (center == null ? 0 : 1);
+
+  int slotOf(int tab) => center == null || tab < centerSlot ? tab : tab + 1;
 
   @override
   State<SDGlassTabBar> createState() => _SDGlassTabBarState();

@@ -17,7 +17,7 @@ class _SDGlassTabBarState extends State<SDGlassTabBar> {
         height: SDDimension.navHeight,
         child: LayoutBuilder(
           builder: (BuildContext context, BoxConstraints constraints) {
-            final double slot = constraints.maxWidth / (widget.tabs.length + 1);
+            final double slot = constraints.maxWidth / widget.slots;
 
             return GestureDetector(
               behavior: HitTestBehavior.opaque,
@@ -49,9 +49,9 @@ class _SDGlassTabBarState extends State<SDGlassTabBar> {
                   Row(
                     children: <Widget>[
                       for (final (int index, SDGlassTab tab) in widget.tabs.indexed) ...<Widget>[
-                        if (index == widget.centerSlot) Expanded(child: Center(child: widget.center)),
+                        if (widget.center case final Widget center when index == widget.centerSlot) Expanded(child: Center(child: center)),
                         Expanded(
-                          child: _GlassTabItem(tab: tab, selected: index == shown, onTap: () => widget.onSelect(index)),
+                          child: _GlassTabItem(tab: tab, selected: index == shown, showLabel: widget.showLabels, onTap: () => widget.onSelect(index)),
                         ),
                       ],
                     ],
@@ -66,11 +66,11 @@ class _SDGlassTabBarState extends State<SDGlassTabBar> {
   }
 
   void _carry(double dx, double slot) {
-    final int at = (dx / slot).floor().clamp(0, widget.tabs.length);
+    final int at = (dx / slot).floor().clamp(0, widget.slots - 1);
 
     // Over the middle slot the lens stays where it was.
-    if (at == widget.centerSlot) return;
-    final int index = at < widget.centerSlot ? at : at - 1;
+    if (widget.center != null && at == widget.centerSlot) return;
+    final int index = widget.center == null || at < widget.centerSlot ? at : at - 1;
 
     if (index == _carried) return;
     SDMotion.selection();
