@@ -15,9 +15,12 @@ enum SDNoticeKind { success, error, info }
 /// A short message drawn into the root overlay, so it shows above sheets too.
 /// The kind picks a different icon, so colour is never the only signal.
 class SDNotice extends StatelessWidget {
-  const SDNotice({super.key, required this.message, this.kind = SDNoticeKind.success});
+  const SDNotice({super.key, required this.message, this.kind = SDNoticeKind.success, this.actionLabel, this.onAction});
 
   static const Duration visibleFor = Duration(seconds: 3);
+
+  /// Longer with an action: the message is read first, then the button.
+  static const Duration visibleWithAction = Duration(seconds: 5);
 
   /// Takes away the notice that is up, such as when the tab it speaks of is left.
   static void dismiss() {
@@ -28,6 +31,12 @@ class SDNotice extends StatelessWidget {
   final String message;
   final SDNoticeKind kind;
 
+  /// One thing to do about the message, such as Undo; a tap takes the notice away first. Both are set or neither.
+  final String? actionLabel;
+  final VoidCallback? onAction;
+
+  bool get _hasAction => actionLabel != null && onAction != null;
+
   @override
   Widget build(BuildContext context) {
     final SDTheme theme = context.sdTheme;
@@ -37,13 +46,22 @@ class SDNotice extends StatelessWidget {
       SDNoticeKind.info => (SDGlyph.info, theme.primary),
     };
     final Widget body = Padding(
-      padding: EdgeInsets.symmetric(horizontal: SDSpacingConstant.w16, vertical: SDSpacingConstant.h12),
+      // The button brings its own height.
+      padding: EdgeInsets.symmetric(horizontal: SDSpacingConstant.w16, vertical: _hasAction ? 0 : SDSpacingConstant.h12),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           SDIcon(icon, color: color),
           SizedBox(width: SDSpacingConstant.w8),
           Flexible(child: Text(message, style: SDTextStyle.bodyStrong(theme))),
+          if (_hasAction)
+            TextButton(
+              onPressed: () {
+                SDNotice.dismiss();
+                onAction!();
+              },
+              child: Text(actionLabel!, style: SDTextStyle.bodyStrong(theme).copyWith(color: theme.primary)),
+            ),
         ],
       ),
     );
@@ -64,6 +82,8 @@ extension SDNoticePresenter on SDNotice {
     entry = OverlayEntry(
       builder: (BuildContext _) {
         return _NoticeHost(
+          visibleFor: _hasAction ? SDNotice.visibleWithAction : SDNotice.visibleFor,
+          tappable: _hasAction,
           onGone: () {
             if (_shown == entry) _shown = null;
             entry.remove();

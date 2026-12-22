@@ -1,12 +1,16 @@
 part of 'sd_notice.dart';
 
-/// Keeps a notice up for [SDNotice.visibleFor]; a swipe up or sideways throws it away sooner, and a finger on it stops the clock.
+/// Keeps a notice up for [visibleFor]; a swipe up or sideways throws it away sooner, and a finger on it stops the clock.
 class _NoticeHost extends StatefulWidget {
-  const _NoticeHost({required this.onGone, required this.child});
+  const _NoticeHost({required this.visibleFor, required this.tappable, required this.onGone, required this.child});
 
   /// How far a swipe goes before the notice leaves.
   static const double throwDistance = 40;
 
+  final Duration visibleFor;
+
+  /// The notice has a button; without one every tap goes to the page.
+  final bool tappable;
   final VoidCallback onGone;
   final Widget child;
 
@@ -24,7 +28,7 @@ class _NoticeHostState extends State<_NoticeHost> {
     _timer = _countDown();
   }
 
-  Timer _countDown() => Timer(SDNotice.visibleFor, widget.onGone);
+  Timer _countDown() => Timer(widget.visibleFor, widget.onGone);
 
   @override
   void dispose() {
@@ -54,14 +58,14 @@ class _NoticeHostState extends State<_NoticeHost> {
           padding: EdgeInsets.symmetric(horizontal: SDDimension.gutter, vertical: SDSpacingConstant.h8),
           child: Transform.translate(
             offset: _pulled,
-            // Translucent over an IgnorePointer: a drag moves the notice, a tap falls through to the button under it.
+            // Translucent over an IgnorePointer: a drag moves the notice, a tap falls through to the page unless there is an action.
             child: GestureDetector(
               behavior: HitTestBehavior.translucent,
               onPanStart: (DragStartDetails _) => _timer.cancel(),
               onPanUpdate: _pull,
               onPanEnd: _letGo,
               onPanCancel: () => _timer.isActive ? null : _timer = _countDown(),
-              child: IgnorePointer(child: Material(type: MaterialType.transparency, child: widget.child)),
+              child: IgnorePointer(ignoring: !widget.tappable, child: Material(type: MaterialType.transparency, child: widget.child)),
             ),
           ),
         ),

@@ -70,4 +70,23 @@ void main() {
       await tester.pump();
     }
   });
+
+  testWidgets('an action runs once, takes the notice away, and stays up longer', (WidgetTester tester) async {
+    int undone = 0;
+    late BuildContext page;
+
+    await pumpHost(tester, Builder(builder: (BuildContext context) {
+      page = context;
+
+      return const SizedBox.expand();
+    }));
+    SDNotice(message: 'Removed', actionLabel: 'Undo', onAction: () => undone++).show(page);
+    await tester.pump();
+    await tester.pump(SDNotice.visibleFor);
+    await tester.tap(find.text('Undo'));
+    await tester.pump();
+
+    expect(undone, 1);
+    expect(find.text('Removed'), findsNothing);
+  });
 }
