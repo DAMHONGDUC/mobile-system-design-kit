@@ -1,0 +1,37 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:system_design/system_design.dart';
+
+import '../demo.dart';
+import '../gallery_entry.dart';
+
+final GalleryGroup textGroup = GalleryGroup('Text', <GalleryEntry>[
+  GalleryEntry('SDText', (BuildContext _) => Samples(<Widget>[for (final SDTextKind kind in SDTextKind.values) SDText('${kind.name} 1,250', kind: kind)])),
+  GalleryEntry('SDErrorLine', (BuildContext _) => const SDErrorLine(text: 'Enter an amount')),
+]);
+
+final GalleryGroup buttonsGroup = GalleryGroup('Buttons', <GalleryEntry>[
+  GalleryEntry(
+    'SDButton',
+    glass: true,
+    (BuildContext _) => Samples(<Widget>[
+      for (final SDButtonVariant variant in SDButtonVariant.values) SDButton(label: variant.name, variant: variant, onPressed: nothing),
+      const SDButton(label: 'With an icon', icon: Icons.photo_camera_rounded, onPressed: nothing),
+      const SDButton(label: 'Disabled', onPressed: null),
+    ]),
+  ),
+  GalleryEntry(
+    'SDRoundButton',
+    glass: true,
+    (BuildContext context) => SampleRow(<Widget>[
+      const SDRoundButton(icon: SDGlyph.back, label: 'Back', onTap: nothing),
+      const SDRoundButton(icon: Icons.receipt_long_rounded, label: 'Bills', onTap: nothing, badge: 3),
+      const SDRoundButton(icon: Icons.receipt_long_rounded, label: 'Bills', onTap: nothing, badge: 12),
+      SDRoundButton(icon: Icons.delete_outline_rounded, label: 'Delete', onTap: nothing, iconColor: context.sdTheme.danger),
+    ]),
+  ),
+  GalleryEntry('SDFloatingButton', glass: true, (BuildContext _) => const SampleRow(<Widget>[SDFloatingButton(icon: SDGlyph.add, label: 'Add', onTap: nothing)])),
+  GalleryEntry('SDFloatingAdd', height: 160, (BuildContext _) => const SDFloatingAdd(label: 'Add', onAdd: nothing, child: SDEmptyState(title: 'A list', kind: SDEmptyKind.page))),
+  GalleryEntry('SDGlassActionButton', glass: true, (BuildContext _) => const SampleRow(<Widget>[SDGlassActionButton(icon: Icons.document_scanner_rounded, label: 'Scan', onTap: nothing)])),
+  GalleryEntry('SDInfoButton', (BuildContext _) => const SampleRow(<Widget>[SDInfoButton(title: 'Sync', message: 'Your data is copied to your account.', tooltip: 'About sync', closeLabel: 'Close')])),
+  GalleryEntry('SDPressableScale', (BuildContext _) => const SDPressableScale(label: 'Open', onTap: nothing, child: SDCard(child: SDRow(label: 'Press and hold me')))),
+]);
