@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart' show BuildContext, MediaQuery, MediaQueryData, View;
 import 'package:system_design_core/core.dart';
 
@@ -49,6 +51,12 @@ final class SDDimension {
   /// The home indicator inset is read from the view: a shell's Scaffold zeroes it for its body.
   static double navClearance(BuildContext context) =>
       MediaQueryData.fromView(View.of(context)).viewPadding.bottom + navHeight + SDSpacingConstant.h24;
+
+  /// The widest one column of content gets, in window points: a longer line is hard to read.
+  static const double contentMaxWidth = 800;
+
+  /// The tabs' panel down the side of a tablet: a fifth of the window, never too narrow for a label.
+  static double navPanelWidth(BuildContext context) => math.max(200, MediaQuery.sizeOf(context).width / 5);
 
   /// Round icon or avatar at the start of a list row.
   static double get rowIcon => SDSpacingConstant.r40;

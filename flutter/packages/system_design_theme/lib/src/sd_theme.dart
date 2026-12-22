@@ -35,6 +35,9 @@ class SDTheme extends ThemeExtension<SDTheme> {
   /// The faint tint of a card marked with a tone: enough to tell two apart, never read as colour.
   static const double toneWashOpacity = 0.04;
 
+  /// A label's surface over a photo: dense enough for its text on any picture.
+  static const double onMediaOpacity = 0.88;
+
   /// The deeper tint of that card while its field is typed in, over its resting wash.
   static const double toneFocusOpacity = 0.12;
 
