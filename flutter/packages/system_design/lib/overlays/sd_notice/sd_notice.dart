@@ -8,6 +8,8 @@ import '../../surfaces/sd_glass/sd_glass.dart';
 import '../../surfaces/sd_glyph/sd_glyph.dart';
 import '../../surfaces/sd_icon/sd_icon.dart';
 
+part 'sd_notice_host.dart';
+
 enum SDNoticeKind { success, error, info }
 
 /// A short message drawn into the root overlay, so it shows above sheets too.
@@ -40,26 +42,32 @@ class SDNotice extends StatelessWidget {
       ),
     );
 
-    return SafeArea(
-      child: Align(
-        alignment: Alignment.topCenter,
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: SDDimension.gutter, vertical: SDSpacingConstant.h8),
-          child: context.sdLook.glass ? SDGlass(borderRadius: BorderRadius.circular(SDSpacingConstant.r24), child: body) : SDCard(child: body),
-        ),
-      ),
+    return Semantics(
+      liveRegion: true,
+      child: context.sdLook.glass ? SDGlass(borderRadius: BorderRadius.circular(SDSpacingConstant.r24), child: body) : SDCard(child: body),
     );
   }
 }
 
 extension SDNoticePresenter on SDNotice {
+  /// Shows this one and takes away the one before it, if it is still up.
   void show(BuildContext context) {
     final OverlayState overlay = Overlay.of(context, rootOverlay: true);
-    final OverlayEntry entry = OverlayEntry(
-      builder: (BuildContext _) => Material(type: MaterialType.transparency, child: this),
-    );
+    late final OverlayEntry entry;
 
+    entry = OverlayEntry(
+      builder: (BuildContext _) => _NoticeHost(
+        onGone: () {
+          if (_shown == entry) _shown = null;
+          entry.remove();
+        },
+        child: this,
+      ),
+    );
+    _shown?.remove();
+    _shown = entry;
     overlay.insert(entry);
-    Timer(SDNotice.visibleFor, entry.remove);
   }
 }
+
+OverlayEntry? _shown;
