@@ -22,6 +22,11 @@ class SDChoiceChip extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
+  void _pick() {
+    SDMotion.selection();
+    onTap();
+  }
+
   @override
   Widget build(BuildContext context) {
     final SDTheme theme = context.sdTheme;
@@ -31,15 +36,13 @@ class SDChoiceChip extends StatelessWidget {
       selected: selected,
       label: label,
       excludeSemantics: true,
+      onTap: _pick,
       child: Material(
         color: selected ? theme.accentSoft : theme.chip,
         shape: StadiumBorder(side: BorderSide(color: selected ? theme.primary : Colors.transparent)),
         child: InkWell(
           customBorder: const StadiumBorder(),
-          onTap: () {
-            SDMotion.selection();
-            onTap();
-          },
+          onTap: _pick,
           child: ConstrainedBox(
             constraints: BoxConstraints(minHeight: SDDimension.touchTarget),
             child: Padding(

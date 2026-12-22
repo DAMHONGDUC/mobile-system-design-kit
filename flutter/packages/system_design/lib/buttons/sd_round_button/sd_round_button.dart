@@ -28,6 +28,7 @@ class SDRoundButton extends StatelessWidget {
       enabled: onTap != null,
       label: label,
       excludeSemantics: true,
+      onTap: onTap,
       child: Opacity(
         opacity: onTap == null ? SDTheme.disabledOpacity : 1,
         child: InkResponse(

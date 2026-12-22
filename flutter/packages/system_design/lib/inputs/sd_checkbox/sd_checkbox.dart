@@ -12,6 +12,11 @@ class SDCheckbox extends StatelessWidget {
   final bool value;
   final ValueChanged<bool> onChanged;
 
+  void _toggle() {
+    SDMotion.selection();
+    onChanged(!value);
+  }
+
   @override
   Widget build(BuildContext context) {
     final SDTheme theme = context.sdTheme;
@@ -20,12 +25,10 @@ class SDCheckbox extends StatelessWidget {
       checked: value,
       label: label,
       excludeSemantics: true,
+      onTap: _toggle,
       child: InkWell(
         borderRadius: BorderRadius.circular(SDSpacingConstant.r12),
-        onTap: () {
-          SDMotion.selection();
-          onChanged(!value);
-        },
+        onTap: _toggle,
         child: ConstrainedBox(
           constraints: BoxConstraints(minHeight: SDDimension.touchTarget),
           child: Row(
