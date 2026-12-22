@@ -30,6 +30,9 @@ final class SDDimension {
   /// Primary action button height.
   static double get buttonHeight => SDSpacingConstant.h48;
 
+  /// The square a company's logo is drawn in on its sign-in button.
+  static double get socialLogo => SDSpacingConstant.r24;
+
   /// Outline of a secondary button.
   static const double stroke = 1.5;
 

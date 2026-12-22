@@ -1,4 +1,3 @@
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_design_theme/system_design_theme.dart';
 
@@ -10,15 +9,15 @@ enum SDButtonVariant { primary, secondary, danger }
 
 /// The one labelled button; the look is the [variant], size and padding are the same for all.
 class SDButton extends StatelessWidget {
-  const SDButton({super.key, required this.label, required this.onPressed, this.variant = SDButtonVariant.primary, this.icon, this.logo});
+  const SDButton({super.key, required this.label, required this.onPressed, this.variant = SDButtonVariant.primary, this.icon, this.leading});
 
   final String label;
   final VoidCallback? onPressed;
   final SDButtonVariant variant;
   final IconData? icon;
 
-  /// An SVG asset in place of [icon], for a button that names another company. `currentColor` in it is the label's colour.
-  final String? logo;
+  /// A mark held at the start edge, given the label's colour; the button then fills the width and the label stays centred.
+  final Widget Function(Color foreground)? leading;
 
   @override
   Widget build(BuildContext context) {
@@ -32,6 +31,7 @@ class SDButton extends StatelessWidget {
       SDButtonVariant.danger => (null, theme.danger, theme.danger),
     };
     final StadiumBorder shape = StadiumBorder(side: outline == null ? BorderSide.none : BorderSide(color: outline, width: SDDimension.stroke));
+    final Widget? mark = leading?.call(foreground);
     // Liquid Glass: the button becomes glass, a filled one tinted with its colour.
     final bool glass = context.sdLook.glass;
     final Widget button = Material(
@@ -46,17 +46,23 @@ class SDButton extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: SDSpacingConstant.w20),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
-              mainAxisSize: MainAxisSize.min,
+              mainAxisSize: mark == null ? MainAxisSize.min : MainAxisSize.max,
               children: <Widget>[
                 if (icon case final IconData glyph) ...<Widget>[SDIcon(glyph, color: foreground), SizedBox(width: SDSpacingConstant.w8)],
-                if (logo case final String asset) ...<Widget>[
-                  SvgPicture.asset(asset, width: SDIconSize.medium.dimension, height: SDIconSize.medium.dimension, theme: SvgTheme(currentColor: foreground)),
-                  SizedBox(width: SDSpacingConstant.w8),
-                ],
+                if (mark != null) ...<Widget>[SizedBox.square(dimension: SDDimension.socialLogo, child: mark), SizedBox(width: SDSpacingConstant.w8)],
                 // Long labels and large text sizes shorten the label instead of overflowing the pill.
                 Flexible(
-                  child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: SDTextStyle.bodyStrong(theme).copyWith(color: foreground)),
+                  fit: mark == null ? FlexFit.loose : FlexFit.tight,
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: mark == null ? null : TextAlign.center,
+                    style: SDTextStyle.bodyStrong(theme).copyWith(color: foreground),
+                  ),
                 ),
+                // The mark's own width again, so the label's centre is the button's.
+                if (mark != null) SizedBox(width: SDSpacingConstant.w8 + SDDimension.socialLogo),
               ],
             ),
           ),
