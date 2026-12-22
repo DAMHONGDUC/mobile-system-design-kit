@@ -11,11 +11,13 @@ class SampleFrame extends StatelessWidget {
   static const List<Color> _backdrop = <Color>[Color(0xFF3E7CB1), Color(0xFFE8A87C), Color(0xFF6B8E5A)];
 
   @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(gradient: entry.glass ? const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: _backdrop) : null),
-    child: Padding(
-      padding: const EdgeInsets.all(20),
-      child: SizedBox(height: entry.height, child: Builder(builder: entry.builder)),
-    ),
-  );
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(gradient: entry.glass ? const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: _backdrop) : null),
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: SizedBox(height: entry.height, child: Builder(builder: entry.builder)),
+      ),
+    );
+  }
 }

@@ -48,20 +48,22 @@ Future<void> _loadFonts() async {
 }
 
 /// One entry in light and dark side by side; a glass one in both looks, classic on top.
-Widget _sheet(GalleryEntry entry) => MediaQuery(
-  data: const MediaQueryData(size: Size(_width, 844), disableAnimations: true),
-  child: Column(
-    mainAxisSize: MainAxisSize.min,
-    children: <Widget>[
-      for (final SDStyle style in entry.glass ? SDStyle.values : <SDStyle>[SDStyle.classic])
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[for (final Brightness brightness in <Brightness>[Brightness.light, Brightness.dark]) _panel(entry, style, brightness)],
-        ),
-    ],
-  ),
-);
+Widget _sheet(GalleryEntry entry) {
+  return MediaQuery(
+    data: const MediaQueryData(size: Size(_width, 844), disableAnimations: true),
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        for (final SDStyle style in entry.glass ? SDStyle.values : <SDStyle>[SDStyle.classic])
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[for (final Brightness brightness in <Brightness>[Brightness.light, Brightness.dark]) _panel(entry, style, brightness)],
+          ),
+      ],
+    ),
+  );
+}
 
 Widget _panel(GalleryEntry entry, SDStyle style, Brightness brightness) {
   final SDTheme theme = SamplePalette.orange.theme(brightness, fontFamily: 'Roboto');
@@ -89,10 +91,12 @@ void main() {
         await tester.pumpWidget(
           ScreenUtilInit(
             designSize: const Size(_width * 2, 1600),
-            builder: (BuildContext _, Widget? _) => MaterialApp(
-              debugShowCheckedModeBanner: false,
-              home: Align(alignment: Alignment.topLeft, child: RepaintBoundary(key: const Key('sheet'), child: _sheet(entry))),
-            ),
+            builder: (BuildContext _, Widget? _) {
+              return MaterialApp(
+                debugShowCheckedModeBanner: false,
+                home: Align(alignment: Alignment.topLeft, child: RepaintBoundary(key: const Key('sheet'), child: _sheet(entry))),
+              );
+            },
           ),
         );
         // An SVG is read on a real thread, which the test clock does not wait for.

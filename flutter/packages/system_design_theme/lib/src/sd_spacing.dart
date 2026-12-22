@@ -8,7 +8,9 @@ class SDVerticalSpacing extends StatelessWidget {
   final double? height;
 
   @override
-  Widget build(BuildContext context) => SizedBox(height: height ?? SDSpacingConstant.h12);
+  Widget build(BuildContext context) {
+    return SizedBox(height: height ?? SDSpacingConstant.h12);
+  }
 }
 
 /// Room between two widgets in a row; 12 unless [width] says otherwise.
@@ -18,5 +20,7 @@ class SDHorizontalSpacing extends StatelessWidget {
   final double? width;
 
   @override
-  Widget build(BuildContext context) => SizedBox(width: width ?? SDSpacingConstant.w12);
+  Widget build(BuildContext context) {
+    return SizedBox(width: width ?? SDSpacingConstant.w12);
+  }
 }
