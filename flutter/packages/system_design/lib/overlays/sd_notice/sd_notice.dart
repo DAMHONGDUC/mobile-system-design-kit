@@ -62,13 +62,15 @@ extension SDNoticePresenter on SDNotice {
     late final OverlayEntry entry;
 
     entry = OverlayEntry(
-      builder: (BuildContext _) => _NoticeHost(
-        onGone: () {
-          if (_shown == entry) _shown = null;
-          entry.remove();
-        },
-        child: this,
-      ),
+      builder: (BuildContext _) {
+        return _NoticeHost(
+          onGone: () {
+            if (_shown == entry) _shown = null;
+            entry.remove();
+          },
+          child: this,
+        );
+      },
     );
     SDNotice.dismiss();
     _shown = entry;

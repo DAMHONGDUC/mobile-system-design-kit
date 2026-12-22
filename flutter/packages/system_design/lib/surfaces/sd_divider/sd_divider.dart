@@ -9,12 +9,14 @@ class SDDivider extends StatelessWidget {
   final double indent;
 
   @override
-  Widget build(BuildContext context) => Padding(
-        padding: EdgeInsetsDirectional.only(start: indent),
-        child: SizedBox(
-          height: SDDimension.hairline,
-          width: double.infinity,
-          child: ColoredBox(color: context.sdTheme.line),
-        ),
-      );
+  Widget build(BuildContext context) {
+        return Padding(
+          padding: EdgeInsetsDirectional.only(start: indent),
+          child: SizedBox(
+            height: SDDimension.hairline,
+            width: double.infinity,
+            child: ColoredBox(color: context.sdTheme.line),
+          ),
+        );
+      }
 }

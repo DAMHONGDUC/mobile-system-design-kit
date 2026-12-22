@@ -46,24 +46,26 @@ class _NoticeHostState extends State<_NoticeHost> {
   }
 
   @override
-  Widget build(BuildContext context) => SafeArea(
-    child: Align(
-      alignment: Alignment.topCenter,
-      child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: SDDimension.gutter, vertical: SDSpacingConstant.h8),
-        child: Transform.translate(
-          offset: _pulled,
-          // Translucent over an IgnorePointer: a drag moves the notice, a tap falls through to the button under it.
-          child: GestureDetector(
-            behavior: HitTestBehavior.translucent,
-            onPanStart: (DragStartDetails _) => _timer.cancel(),
-            onPanUpdate: _pull,
-            onPanEnd: _letGo,
-            onPanCancel: () => _timer.isActive ? null : _timer = _countDown(),
-            child: IgnorePointer(child: Material(type: MaterialType.transparency, child: widget.child)),
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: Align(
+        alignment: Alignment.topCenter,
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: SDDimension.gutter, vertical: SDSpacingConstant.h8),
+          child: Transform.translate(
+            offset: _pulled,
+            // Translucent over an IgnorePointer: a drag moves the notice, a tap falls through to the button under it.
+            child: GestureDetector(
+              behavior: HitTestBehavior.translucent,
+              onPanStart: (DragStartDetails _) => _timer.cancel(),
+              onPanUpdate: _pull,
+              onPanEnd: _letGo,
+              onPanCancel: () => _timer.isActive ? null : _timer = _countDown(),
+              child: IgnorePointer(child: Material(type: MaterialType.transparency, child: widget.child)),
+            ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }

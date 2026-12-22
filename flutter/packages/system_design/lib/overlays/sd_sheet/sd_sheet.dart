@@ -69,18 +69,20 @@ class SDSheet extends StatelessWidget {
     );
   }
 
-  Widget _titled(SDTheme theme) => Column(
-    mainAxisSize: heightFactor == null ? MainAxisSize.min : MainAxisSize.max,
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: <Widget>[
-      Padding(
-        padding: EdgeInsetsDirectional.only(end: closeLabel == null ? 0 : SDDimension.touchTarget),
-        child: Semantics(header: true, child: Text(title!, style: SDTextStyle.title(theme))),
-      ),
-      SizedBox(height: SDSpacingConstant.h16),
-      if (heightFactor == null) Flexible(child: child) else Expanded(child: child),
-    ],
-  );
+  Widget _titled(SDTheme theme) {
+    return Column(
+      mainAxisSize: heightFactor == null ? MainAxisSize.min : MainAxisSize.max,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Padding(
+          padding: EdgeInsetsDirectional.only(end: closeLabel == null ? 0 : SDDimension.touchTarget),
+          child: Semantics(header: true, child: Text(title!, style: SDTextStyle.title(theme))),
+        ),
+        SizedBox(height: SDSpacingConstant.h16),
+        if (heightFactor == null) Flexible(child: child) else Expanded(child: child),
+      ],
+    );
+  }
 }
 
 extension SDSheetPresenter on SDSheet {
@@ -106,6 +108,8 @@ Future<T?> showSDSheet<T>(BuildContext context, {required Widget sheet, bool dis
     constraints: const BoxConstraints(maxWidth: double.infinity),
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(SDSpacingConstant.r24))),
     sheetAnimationStyle: AnimationStyle(duration: SDMotion.of(context, SDMotion.base)),
-    builder: (BuildContext _) => PopScope(canPop: dismissible, child: sheet),
+    builder: (BuildContext _) {
+      return PopScope(canPop: dismissible, child: sheet);
+    },
   );
 }

@@ -23,25 +23,27 @@ class SDCardSection extends StatelessWidget {
   final Color? tone;
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: <Widget>[
-      Semantics(header: true, child: SDSectionHeader(title, info: info)),
-      // The caption on a line of its own under the title, still above the card, inset as the title is.
-      if (caption case final String text) ...<Widget>[
-        SizedBox(height: SDSpacingConstant.h2),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: SDSpacingConstant.w4),
-          child: Text(
-            text,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: SDTextStyle.note(context.sdTheme).copyWith(color: context.sdTheme.muted),
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Semantics(header: true, child: SDSectionHeader(title, info: info)),
+        // The caption on a line of its own under the title, still above the card, inset as the title is.
+        if (caption case final String text) ...<Widget>[
+          SizedBox(height: SDSpacingConstant.h2),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: SDSpacingConstant.w4),
+            child: Text(
+              text,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: SDTextStyle.note(context.sdTheme).copyWith(color: context.sdTheme.muted),
+            ),
           ),
-        ),
+        ],
+        SizedBox(height: SDSpacingConstant.h8),
+        SDCard(onTap: onTap, outline: tone, color: tone == null ? null : context.sdTheme.toneWash(tone!), child: child),
       ],
-      SizedBox(height: SDSpacingConstant.h8),
-      SDCard(onTap: onTap, outline: tone, color: tone == null ? null : context.sdTheme.toneWash(tone!), child: child),
-    ],
-  );
+    );
+  }
 }
