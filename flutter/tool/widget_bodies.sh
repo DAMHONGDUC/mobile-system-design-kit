@@ -18,7 +18,7 @@ my $params = qr/\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)/;
 my $call = qr/(\((?:[^()]++|(?-1))*+\))/;
 my $found = 0;
 for my $path (sort keys %own) { my $text = $own{$path};
-  while ($text =~ /\b(?:Widget|PreferredSizeWidget)\??\s+(?:get\s+\w+|\w+\s*$params)\s*=>|(?<![\w>])$params\s*=>\s*(?:const\s+)?(?:$names)(?:\.(?!show|open|of\b)\w+|<[^()]*>)?($call)(?!\s*\.)/g) {
+  while ($text =~ /\b(?:Widget|PreferredSizeWidget)\??\s+(?:get\s+\w+|\w+\s*$params)\s*=>|(?<![\w>])(?!\([^()]*\b(?:null|true|false|final)\b[^()]*\))$params\s*=>\s*(?:const\s+)?(?:$names)(?:\.(?!show|open|resolve|of\b)\w+|<[^()]*>)?($call)(?!\s*\.)/g) {
     my $line = 1 + (substr($text, 0, $+[0]) =~ tr/\n//); print "$path:$line\n"; $found++; } }
 print "$found widget(s) returned with an arrow: write { return ...; }\n" if $found;
 exit($found ? 1 : 0);' "$KIT" "$@"
