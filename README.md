@@ -11,7 +11,6 @@ app ──▶ system_design ──▶ system_design_theme ──▶ system_desig
 | Folder | State |
 |---|---|
 | `flutter/packages/` | The one version: `SDButton`, `SDCard`, `SDSheet`, … |
-| `flutter/legacy/` | `v2`, `v3`, `v5`, frozen; each goes when its app has moved |
 | `jetpack_compose/`, `swiftui/`, `react_native/` | Not started; same component names |
 
 ## Flutter packages
