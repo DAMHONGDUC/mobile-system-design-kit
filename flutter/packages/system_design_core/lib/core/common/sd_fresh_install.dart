@@ -363,10 +363,3 @@ final class SDFreshInstall {
       .where((String key) => key != stampKey)
       .toList(growable: false);
 }
-
-// The name before the kit had one version, for `flutter/legacy/`: deleted with that folder.
-typedef SdInstallScopedStore = SDInstallScopedStore;
-typedef SdDeviceScopedStore = SDDeviceScopedStore;
-typedef SdFreshInstallHost = SDFreshInstallHost;
-typedef SdFreshInstallOutcome = SDFreshInstallOutcome;
-typedef SdFreshInstall = SDFreshInstall;

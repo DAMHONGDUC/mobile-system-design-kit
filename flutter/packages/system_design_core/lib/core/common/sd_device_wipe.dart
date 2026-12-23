@@ -114,8 +114,3 @@ final class SDDeviceWipe {
     }
   }
 }
-
-// The name before the kit had one version, for `flutter/legacy/`: deleted with that folder.
-typedef SdDeviceWipeFailure = SDDeviceWipeFailure;
-typedef SdDeviceWipeStep = SDDeviceWipeStep;
-typedef SdDeviceWipe = SDDeviceWipe;

@@ -91,6 +91,3 @@ class SDDevWrapper extends StatelessWidget {
     return buffer.toString();
   }
 }
-
-// The name before the kit had one version, for `flutter/legacy/`: deleted with that folder.
-typedef SdDevWrapper = SDDevWrapper;

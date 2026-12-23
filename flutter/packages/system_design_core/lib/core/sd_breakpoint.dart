@@ -50,7 +50,3 @@ final class SDBreakpointConstant {
     return SDBreakpoint.expanded;
   }
 }
-
-// The name before the kit had one version, for `flutter/legacy/`: deleted with that folder.
-typedef SdBreakpoint = SDBreakpoint;
-typedef SdBreakpointConstant = SDBreakpointConstant;

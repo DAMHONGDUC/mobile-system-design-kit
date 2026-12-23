@@ -71,6 +71,3 @@ class _NoopSDCrashReporter implements SDCrashReporter {
   @override
   void setUserId(String? uid) {}
 }
-
-// The name before the kit had one version, for `flutter/legacy/`: deleted with that folder.
-typedef SdCrashReporter = SDCrashReporter;

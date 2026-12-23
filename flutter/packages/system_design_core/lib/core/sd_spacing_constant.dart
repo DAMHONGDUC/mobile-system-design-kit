@@ -114,6 +114,3 @@ final class SDSpacingConstant {
   static double get sp36 => 36.sp;
   static double get sp44 => 44.sp;
 }
-
-// The name before the kit had one version, for `flutter/legacy/`: deleted with that folder.
-typedef SdSpacingConstant = SDSpacingConstant;

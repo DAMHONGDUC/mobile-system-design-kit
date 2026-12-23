@@ -44,6 +44,3 @@ class SDNavPanelScope extends InheritedWidget {
       oldWidget.expandLabel != expandLabel ||
       oldWidget.onExpand != onExpand;
 }
-
-// The name before the kit had one version, for `flutter/legacy/`: deleted with that folder.
-typedef SdNavPanelScope = SDNavPanelScope;

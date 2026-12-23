@@ -26,6 +26,3 @@ abstract final class SDId {
     return '${ownerId}_$id';
   }
 }
-
-// The name before the kit had one version, for `flutter/legacy/`: deleted with that folder.
-typedef SdId = SDId;

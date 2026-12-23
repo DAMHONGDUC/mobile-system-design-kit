@@ -157,7 +157,3 @@ final class SDBootstrap {
     };
   }
 }
-
-// The name before the kit had one version, for `flutter/legacy/`: deleted with that folder.
-typedef SdBootstrapStep = SDBootstrapStep;
-typedef SdBootstrap = SDBootstrap;

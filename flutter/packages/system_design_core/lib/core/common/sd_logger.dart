@@ -169,6 +169,3 @@ final class SDLogger {
     return enabled;
   }
 }
-
-// The name before the kit had one version, for `flutter/legacy/`: deleted with that folder.
-typedef SdLogger = SDLogger;
