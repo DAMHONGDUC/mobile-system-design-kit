@@ -1,0 +1,23 @@
+name: system_design_media
+description: Photos and videos in full, in the one Flutter look - an add-on, for the video plugins alone.
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  path_provider: ^2.1.5
+  system_design:
+    path: ../system_design
+  video_player: ^2.10.0
+  video_thumbnail: ^0.5.6
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_screenutil: ^5.9.3
+  flutter_test:
+    sdk: flutter

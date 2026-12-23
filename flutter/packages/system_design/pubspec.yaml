@@ -1,0 +1,26 @@
+name: system_design
+description: The one Flutter UI version - every component, in the flat card and Liquid Glass looks.
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_svg: ^2.3.0
+  # Material's own package, in place of flutter/material.dart, which newer Flutter versions deprecate.
+  material_ui: ^1.1.0
+  system_design_theme:
+    path: ../system_design_theme
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_screenutil: ^5.9.3
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  assets:
+    - assets/social/

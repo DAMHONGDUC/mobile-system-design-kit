@@ -1,0 +1,6 @@
+# The runners are made on the spot: flutter create --platforms=ios,android .
+/ios/
+/android/
+/.metadata
+/test/widget_test.dart
+/test/failures/

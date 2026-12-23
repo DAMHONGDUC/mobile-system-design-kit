@@ -1,0 +1,27 @@
+name: system_design_gallery
+description: An app that shows every component in every state, for review. Nothing depends on it.
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_screenutil: ^5.9.3
+  material_ui: ^1.1.0
+  system_design:
+    path: ../system_design
+  system_design_charts:
+    path: ../system_design_charts
+  system_design_media:
+    path: ../system_design_media
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
