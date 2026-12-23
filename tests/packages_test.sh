@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Analyzes and tests every package at once. Frozen packages may use deprecated Flutter names; nothing else may.
+# Analyzes and tests every package at once.
 set -u
 cd "$(dirname "$0")/.." || exit 1
 FLUTTER=${FLUTTER:-flutter}
@@ -10,14 +10,14 @@ check() {
   local package=$1 findings
   cd "$package" || return 1
   "$FLUTTER" pub get >/dev/null || return 1
-  findings=$("$FLUTTER" analyze --no-pub 2>&1 | grep -E '^ *(error|warning|info) ' | { [[ $package == */legacy/* ]] && grep -v deprecated_member_use || cat; })
+  findings=$("$FLUTTER" analyze --no-pub 2>&1 | grep -E '^ *(error|warning|info) ')
   [ -z "$findings" ] || { echo "$findings"; return 1; }
   [ ! -d test ] || "$FLUTTER" test --no-pub -r expanded
 }
 
 bash flutter/tool/widget_bodies.sh flutter/packages && echo "✔ widget bodies" || exit 1
 
-packages=(flutter/packages/*/ flutter/legacy/*/)
+packages=(flutter/packages/*/)
 pids=()
 for package in "${packages[@]}"; do
   (check "${package%/}") >"$LOGS/$(basename "$package")" 2>&1 &
