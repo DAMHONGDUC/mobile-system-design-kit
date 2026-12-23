@@ -17,19 +17,21 @@ class SDLoadingOverlay extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => PopScope(
-    canPop: !loading,
-    child: Stack(
-      fit: StackFit.expand,
-      children: <Widget>[
-        ExcludeSemantics(excluding: loading, child: ExcludeFocus(excluding: loading, child: child)),
-        AnimatedSwitcher(
-          duration: SDMotion.of(context, SDMotion.fast),
-          child: loading ? _Veil(message: message) : const SizedBox.shrink(),
-        ),
-      ],
-    ),
-  );
+  Widget build(BuildContext context) {
+    return PopScope(
+      canPop: !loading,
+      child: Stack(
+        fit: StackFit.expand,
+        children: <Widget>[
+          ExcludeSemantics(excluding: loading, child: ExcludeFocus(excluding: loading, child: child)),
+          AnimatedSwitcher(
+            duration: SDMotion.of(context, SDMotion.fast),
+            child: loading ? _Veil(message: message) : const SizedBox.shrink(),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _Veil extends StatelessWidget {

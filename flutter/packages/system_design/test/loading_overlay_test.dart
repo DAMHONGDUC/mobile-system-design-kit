@@ -43,10 +43,14 @@ void main() {
 
     navigator.push(
       MaterialPageRoute<void>(
-        builder: (BuildContext _) => ValueListenableBuilder<bool>(
-          valueListenable: loading,
-          builder: (BuildContext _, bool value, Widget? _) => SDLoadingOverlay(loading: value, message: 'Saving', child: const Scaffold(body: TextField())),
-        ),
+        builder: (BuildContext _) {
+          return ValueListenableBuilder<bool>(
+            valueListenable: loading,
+            builder: (BuildContext _, bool value, Widget? _) {
+              return SDLoadingOverlay(loading: value, message: 'Saving', child: const Scaffold(body: TextField()));
+            },
+          );
+        },
       ),
     );
     await tester.pumpAndSettle();
