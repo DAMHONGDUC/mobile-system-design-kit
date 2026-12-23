@@ -14,6 +14,13 @@ final GalleryGroup feedbackGroup = GalleryGroup('Feedback', <GalleryEntry>[
       ]);
     },
   ),
+  GalleryEntry(
+    'SDErrorBoundary',
+    height: 360,
+    (BuildContext _) {
+      return const SDErrorView(title: 'This screen has a problem', body: 'Try again, or go back.', retryLabel: 'Try again', onRetry: nothing, leaveLabel: 'Back', onLeave: nothing);
+    },
+  ),
   GalleryEntry('SDStatusPill', (BuildContext _) {
     return SampleRow(<Widget>[for (final SDStatusKind kind in SDStatusKind.values) SDStatusPill(label: kind.name, kind: kind)]);
   }),

@@ -19,6 +19,7 @@ export 'feedback/sd_banner/sd_banner.dart';
 export 'feedback/sd_count_badge/sd_count_badge.dart';
 export 'feedback/sd_dimmed/sd_dimmed.dart';
 export 'feedback/sd_empty_state/sd_empty_state.dart';
+export 'feedback/sd_error_boundary/sd_error_boundary.dart';
 export 'feedback/sd_loading/sd_loading.dart';
 export 'feedback/sd_notify_badge/sd_notify_badge.dart';
 export 'feedback/sd_progress_row/sd_progress_row.dart';
